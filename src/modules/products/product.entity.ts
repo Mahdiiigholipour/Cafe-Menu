@@ -1,7 +1,6 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToMany } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne } from "typeorm";
 import { AppBaseEntity } from "../../common/entities/base.entity";
 import { CategoryEntity } from "../categories/category.entity";
-import { ProductOptionEntity } from "../product-options/product-option.entity";
 
 @Entity("products")
 export class ProductEntity extends AppBaseEntity {
@@ -29,7 +28,4 @@ export class ProductEntity extends AppBaseEntity {
   })
   @JoinColumn({ name: "category_id" })
   category?: CategoryEntity;
-
-  @OneToMany(() => ProductOptionEntity, (option) => option.product)
-  options?: ProductOptionEntity[];
 }
