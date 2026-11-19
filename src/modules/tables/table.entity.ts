@@ -1,6 +1,5 @@
-import { Column, Entity, OneToMany } from "typeorm";
+import { Column, Entity } from "typeorm";
 import { AppBaseEntity } from "../../common/entities/base.entity";
-import { OrderEntity } from "../orders/entities/order.entity";
 
 @Entity("tables")
 export class TableEntity extends AppBaseEntity {
@@ -12,7 +11,4 @@ export class TableEntity extends AppBaseEntity {
 
   @Column({ type: "boolean", default: true })
   isActive!: boolean;
-
-  @OneToMany(() => OrderEntity, (order) => order.table)
-  orders?: OrderEntity[];
 }
