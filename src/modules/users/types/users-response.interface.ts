@@ -3,4 +3,5 @@ export interface UsersResponse {
   username: string;
   isActive: boolean;
   createdAt: Date;
+  updatedAt: Date;
 }
