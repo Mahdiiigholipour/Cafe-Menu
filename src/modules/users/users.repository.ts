@@ -11,7 +11,6 @@ export class UsersRepository {
         id: true,
         username: true,
         password: true,
-        role: true,
         isActive: true,
       },
     });

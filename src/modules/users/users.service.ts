@@ -24,8 +24,6 @@ export class UsersService {
     return {
       id: user.id,
       username: user.username,
-      fullName: user.fullName,
-      role: user.role,
       isActive: user.isActive,
       createdAt: user.createdAt,
     };
