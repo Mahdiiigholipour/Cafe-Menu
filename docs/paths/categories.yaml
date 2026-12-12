@@ -145,7 +145,7 @@ image:
               image:
                 type: string
                 format: binary
-                description: JPEG, PNG, or WebP image. Maximum size 2 MiB.
+                description: JPEG, PNG, or WebP image. Maximum size 2 MiB. Oversized files currently return HTTP 400.
     responses:
       '200':
         description: Image uploaded.
@@ -161,7 +161,6 @@ image:
       '400': {description: Missing file or upload failure.}
       '401': {description: Missing or invalid access token.}
       '404': {description: Category not found.}
-      '413': {description: Image exceeds 2 MiB.}
       '415': {description: Unsupported image MIME type.}
   delete:
     tags: [Categories]
