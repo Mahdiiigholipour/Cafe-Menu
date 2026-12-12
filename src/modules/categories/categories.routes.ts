@@ -15,8 +15,6 @@ const categoriesController = new CategoriesController(categoriesService);
 const upload = createImageUpload("categories");
 const router = Router();
 
-router.use(authenticate);
-
 router
   .route("/")
   .get(
@@ -24,6 +22,7 @@ router
     categoriesController.getCategoriesList,
   )
   .post(
+    authenticate,
     validate({ body: CreateCategorySchema }),
     categoriesController.createCategory,
   );
@@ -31,14 +30,17 @@ router
 router
   .route("/:id")
   .get(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     categoriesController.getCategoryById,
   )
   .patch(
+    authenticate,
     validate({ body: UpdateCategorySchema, params: IdInParamsSchema }),
     categoriesController.updateCategory,
   )
   .delete(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     categoriesController.deleteCategory,
   );
@@ -46,11 +48,13 @@ router
 router
   .route("/:id/image")
   .post(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     upload.single("image"),
     categoriesController.uploadCategoryImage,
   )
   .delete(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     categoriesController.deleteCategoryImage,
   );
