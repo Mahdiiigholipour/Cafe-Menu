@@ -1,17 +1,19 @@
-import { Request, Response } from "express";
+import { RequestHandler } from "express";
 import { UploadsMessages } from "../../common/constants/uploads.messages";
 import { BadRequestError } from "../../common/errors";
 import { IdInParamsDto } from "../../common/validations/id-in-params.schema";
 import { ProductsMessages } from "./products.messages";
+import {
+  CreateProductDto,
+  FilterProductDto,
+  UpdateProductDto,
+} from "./products.schema";
 import { ProductsService } from "./products.service";
-import { CreateProductDto } from "./schemas/create-product.schema";
-import { FilterProductDto } from "./schemas/filter-product.schema";
-import { UpdateProductDto } from "./schemas/update-product.schema";
 
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  getProductsList = async (_req: Request, res: Response) => {
+  getProductsList: RequestHandler = async (_req, res) => {
     const query: FilterProductDto = res.locals.validatedQuery;
 
     const products = await this.productsService.list(query);
@@ -19,7 +21,7 @@ export class ProductsController {
     return res.status(200).json({ success: true, data: products });
   };
 
-  createProduct = async (_req: Request, res: Response) => {
+  createProduct: RequestHandler = async (_req, res) => {
     const dto: CreateProductDto = res.locals.validatedBody;
 
     const product = await this.productsService.create(dto);
@@ -31,7 +33,7 @@ export class ProductsController {
     });
   };
 
-  getProductById = async (_req: Request, res: Response) => {
+  getProductById: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
 
     const product = await this.productsService.getById(params.id);
@@ -39,7 +41,7 @@ export class ProductsController {
     return res.status(200).json({ success: true, data: product });
   };
 
-  updateProduct = async (_req: Request, res: Response) => {
+  updateProduct: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
     const dto: UpdateProductDto = res.locals.validatedBody;
 
@@ -52,11 +54,11 @@ export class ProductsController {
     });
   };
 
-  deleteProduct = async (_req: Request, _res: Response) => {
+  deleteProduct: RequestHandler = async (_req, _res) => {
     throw new BadRequestError(ProductsMessages.PRODUCT_DELETED);
   };
 
-  updateProductImage = async (req: Request, res: Response) => {
+  updateProductImage: RequestHandler = async (req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
     if (!req.file) throw new BadRequestError(UploadsMessages.FILE_REQUIRED);
 
@@ -72,7 +74,7 @@ export class ProductsController {
     });
   };
 
-  deleteProductImage = async (_req: Request, res: Response) => {
+  deleteProductImage: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
 
     const product = await this.productsService.removeImage(params.id);

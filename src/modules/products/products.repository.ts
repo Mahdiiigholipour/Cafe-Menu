@@ -3,7 +3,6 @@ import { ProductEntity } from "./product.entity";
 import {
   CreateProductDataType,
   FilterProductDataType,
-  UpdateProductDataType,
 } from "./types/product-repository.types";
 
 export class ProductsRepository {
@@ -52,13 +51,7 @@ export class ProductsRepository {
     return this.repository.save(product);
   }
 
-  async update(product: ProductEntity, data: UpdateProductDataType) {
-    if (data.categoryId !== undefined) product.categoryId = data.categoryId;
-    if (data.name !== undefined) product.name = data.name;
-    if (data.description !== undefined) product.description = data.description;
-    if (data.price !== undefined) product.price = data.price;
-    if (data.isActive !== undefined) product.isActive = data.isActive;
-
+  async update(product: ProductEntity) {
     return this.repository.save(product);
   }
 

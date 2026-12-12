@@ -5,15 +5,18 @@ import { validate } from "../../common/middlewares/validate.middleware";
 import { IdInParamsSchema } from "../../common/validations/id-in-params.schema";
 import { authenticate } from "../auth";
 import { ProductsController } from "./products.controller";
-import { CreateProductSchema } from "./schemas/create-product.schema";
-import { FilterProductSchema } from "./schemas/filter-product.schema";
-import { UpdateProductSchema } from "./schemas/update-product.schema";
+import {
+  CreateProductSchema,
+  FilterProductSchema,
+  UpdateProductSchema,
+} from "./products.schema";
 
 const productsController = new ProductsController(productsService);
 const upload = createImageUpload("products");
 const router = Router();
 
 router.use(authenticate);
+
 router
   .route("/")
   .get(
