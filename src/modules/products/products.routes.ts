@@ -15,8 +15,6 @@ const productsController = new ProductsController(productsService);
 const upload = createImageUpload("products");
 const router = Router();
 
-router.use(authenticate);
-
 router
   .route("/")
   .get(
@@ -24,24 +22,28 @@ router
     productsController.getProductsList,
   )
   .post(
+    authenticate,
     validate({ body: CreateProductSchema }),
     productsController.createProduct,
   );
 
 router.get(
   "/:id",
+  authenticate,
   validate({ params: IdInParamsSchema }),
   productsController.getProductById,
 );
 
 router.patch(
   "/:id",
+  authenticate,
   validate({ params: IdInParamsSchema, body: UpdateProductSchema }),
   productsController.updateProduct,
 );
 
 router.delete(
   "/:id",
+  authenticate,
   validate({ params: IdInParamsSchema }),
   productsController.deleteProduct,
 );
@@ -49,11 +51,13 @@ router.delete(
 router
   .route("/:id/image")
   .post(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     upload.single("image"),
     productsController.updateProductImage,
   )
   .delete(
+    authenticate,
     validate({ params: IdInParamsSchema }),
     productsController.deleteProductImage,
   );
