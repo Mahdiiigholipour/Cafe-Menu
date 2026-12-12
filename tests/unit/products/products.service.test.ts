@@ -1,6 +1,11 @@
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ProductsService } from "../../../src/modules/products/products.service";
 import { ConflictError, NotFoundError } from "../../../src/common/errors";
+import env from "../../../src/config/env";
+import { deleteUploadedFile } from "../../../src/common/utils/file.util";
+
+vi.mock("../../../src/common/utils/file.util", () => ({ deleteUploadedFile: vi.fn() }));
 
 describe("ProductsService", () => {
   const products = { findAll: vi.fn(), findById: vi.fn(), findByName: vi.fn(), create: vi.fn(), update: vi.fn(), updateImage: vi.fn() };
@@ -53,5 +58,26 @@ describe("ProductsService", () => {
     await expect(service.update("product-1", { price: 220, isActive: false } as any)).resolves.toMatchObject({
       price: 220, isActive: false, category: { id: "category-1", name: "Coffee" },
     });
+  });
+
+  it("updates product images and removes the previous file after persistence", async () => {
+    products.findById.mockResolvedValue({ ...product, image: "old.png" });
+    products.updateImage.mockImplementation(async (entity, image) => ({ ...entity, image }));
+    const uploadedPath = path.resolve(env.UPLOADS_DIR, "products/new.png");
+
+    await expect(service.updateImage("product-1", uploadedPath)).resolves.toMatchObject({ image: path.join("products", "new.png") });
+    expect(products.updateImage).toHaveBeenCalledWith(expect.objectContaining({ id: "product-1" }), path.join("products", "new.png"));
+    expect(deleteUploadedFile).toHaveBeenCalledWith("old.png");
+  });
+
+  it("removes a product image and skips deleting a missing previous file", async () => {
+    products.findById.mockResolvedValue({ ...product, image: null });
+    products.updateImage.mockImplementation(async (entity, image) => ({ ...entity, image }));
+    await expect(service.removeImage("product-1")).resolves.toMatchObject({ image: null });
+    expect(deleteUploadedFile).not.toHaveBeenCalled();
+
+    products.findById.mockResolvedValue({ ...product, image: "old.png" });
+    await service.removeImage("product-1");
+    expect(deleteUploadedFile).toHaveBeenCalledWith("old.png");
   });
 });
