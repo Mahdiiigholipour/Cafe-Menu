@@ -1,0 +1,49 @@
+resource:
+  get:
+    tags: [Settings]
+    summary: Get cafe settings
+    operationId: getSettings
+    security: [{BearerAuth: []}]
+    responses:
+      '200':
+        description: Current cafe settings.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                data: {$ref: ../components/schemas.yaml#/Settings}
+      '401': {description: Missing or invalid access token.}
+      '500': {description: Settings record is unavailable.}
+  patch:
+    tags: [Settings]
+    summary: Update cafe settings
+    operationId: updateSettings
+    security: [{BearerAuth: []}]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            minProperties: 1
+            properties:
+              cafeName: {type: string, minLength: 2, maxLength: 100}
+    responses:
+      '200':
+        description: Settings updated.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                message: {type: string}
+                data: {$ref: ../components/schemas.yaml#/Settings}
+      '401': {description: Missing or invalid access token.}
+      '422': {description: Request validation failed.}
+      '500': {description: Settings record is unavailable.}
