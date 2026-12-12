@@ -1,0 +1,59 @@
+login:
+  post:
+    tags: [Authentication]
+    summary: Log in as a staff member
+    operationId: login
+    description: |
+      Authenticates an active staff account and returns a JWT access token.
+      Successful requests are excluded from the login rate-limit counter.
+      Failed attempts are limited to 10 per 15-minute window.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas.yaml#/LoginRequest
+    responses:
+      '200':
+        description: Authentication succeeded.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success:
+                  type: boolean
+                  enum: [true]
+                data:
+                  $ref: ../components/schemas.yaml#/LoginResponse
+      '400':
+        description: Malformed JSON request body.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
+      '401':
+        description: Invalid username/password or inactive account.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
+      '422':
+        description: Request validation failed.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ValidationErrorResponse
+      '429':
+        description: Too many failed login attempts.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
+      '500':
+        description: Unexpected server error.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
