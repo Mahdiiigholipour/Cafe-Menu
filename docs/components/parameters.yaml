@@ -1,0 +1,16 @@
+CategoryId:
+  name: id
+  in: path
+  required: true
+  description: Category UUID (version 4).
+  schema:
+    type: string
+    format: uuid
+ProductId:
+  name: id
+  in: path
+  required: true
+  description: Product UUID (version 4).
+  schema:
+    type: string
+    format: uuid
