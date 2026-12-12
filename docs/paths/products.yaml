@@ -1,0 +1,191 @@
+collection:
+  get:
+    tags: [Products]
+    summary: List products
+    operationId: listProducts
+    security: [{BearerAuth: []}]
+    parameters:
+      - in: query
+        name: categoryId
+        schema: {type: string, format: uuid}
+      - in: query
+        name: isActive
+        schema: {type: boolean}
+        description: Pass true or false.
+      - in: query
+        name: search
+        schema: {type: string, minLength: 1}
+        description: Search products by name.
+    responses:
+      '200':
+        description: Product list.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                data:
+                  type: array
+                  items: {$ref: ../components/schemas.yaml#/Product}
+      '401': {description: Missing or invalid access token.}
+      '422': {description: Invalid query parameters.}
+  post:
+    tags: [Products]
+    summary: Create a product
+    operationId: createProduct
+    security: [{BearerAuth: []}]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [name, price, categoryId]
+            properties:
+              name: {type: string, minLength: 2, maxLength: 100}
+              price: {type: integer, minimum: 1}
+              categoryId: {type: string, format: uuid}
+              description: {type: string, nullable: true, maxLength: 500, default: null}
+    responses:
+      '201':
+        description: Product created.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                message: {type: string}
+                data: {$ref: ../components/schemas.yaml#/Product}
+      '401': {description: Missing or invalid access token.}
+      '404': {description: Category not found.}
+      '409': {description: A product with the same name already exists.}
+      '422': {description: Request validation failed.}
+resource:
+  parameters:
+    - $ref: ../components/parameters.yaml#/ProductId
+  get:
+    tags: [Products]
+    summary: Get a product
+    operationId: getProduct
+    security: [{BearerAuth: []}]
+    responses:
+      '200':
+        description: Product details.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                data: {$ref: ../components/schemas.yaml#/Product}
+      '401': {description: Missing or invalid access token.}
+      '404': {description: Product not found.}
+  patch:
+    tags: [Products]
+    summary: Update a product
+    operationId: updateProduct
+    security: [{BearerAuth: []}]
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            minProperties: 1
+            properties:
+              name: {type: string, minLength: 2, maxLength: 100}
+              price: {type: integer, minimum: 1}
+              categoryId: {type: string, format: uuid}
+              description: {type: string, nullable: true, maxLength: 500}
+              isActive: {type: boolean}
+    responses:
+      '200':
+        description: Product updated.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                message: {type: string}
+                data: {$ref: ../components/schemas.yaml#/Product}
+      '401': {description: Missing or invalid access token.}
+      '404': {description: Product or referenced category not found.}
+      '409': {description: A product with the same name already exists.}
+      '422': {description: Request validation failed.}
+  delete:
+    tags: [Products]
+    summary: Delete a product
+    operationId: deleteProduct
+    description: |
+      This endpoint currently returns HTTP 400 with a product-deleted message.
+      Product deletion is not implemented yet; this behavior is documented as
+      currently implemented rather than presented as a successful deletion.
+    security: [{BearerAuth: []}]
+    responses:
+      '400': {description: Deletion is not implemented.}
+      '401': {description: Missing or invalid access token.}
+image:
+  parameters:
+    - $ref: ../components/parameters.yaml#/ProductId
+  post:
+    tags: [Products]
+    summary: Upload product image
+    operationId: uploadProductImage
+    security: [{BearerAuth: []}]
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            required: [image]
+            properties:
+              image:
+                type: string
+                format: binary
+                description: JPEG, PNG, or WebP image. Maximum size 2 MiB.
+    responses:
+      '200':
+        description: Image uploaded.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                message: {type: string}
+                data: {$ref: ../components/schemas.yaml#/Product}
+      '400': {description: Missing file or upload failure.}
+      '401': {description: Missing or invalid access token.}
+      '404': {description: Product not found.}
+      '413': {description: Image exceeds 2 MiB.}
+      '415': {description: Unsupported image MIME type.}
+  delete:
+    tags: [Products]
+    summary: Remove product image
+    operationId: deleteProductImage
+    security: [{BearerAuth: []}]
+    responses:
+      '200':
+        description: Image removed.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success: {type: boolean, enum: [true]}
+                message: {type: string}
+                data: {$ref: ../components/schemas.yaml#/Product}
+      '401': {description: Missing or invalid access token.}
+      '404': {description: Product not found.}
