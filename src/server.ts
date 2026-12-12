@@ -3,10 +3,14 @@ import "reflect-metadata";
 import app from "./app";
 import env from "./config/env";
 import { AppDataSource } from "./database/data-source";
+import { setupSwagger } from "./config/swagger";
 
 let isShuttingDown = false;
 async function bootstrap() {
   try {
+    await setupSwagger(app);
+    console.log("Swagger documentation initialized.");
+
     await AppDataSource.initialize();
     console.log("Database connected.");
 
