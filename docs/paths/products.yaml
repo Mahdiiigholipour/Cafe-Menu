@@ -3,7 +3,7 @@ collection:
     tags: [Products]
     summary: List products
     operationId: listProducts
-    security: [{BearerAuth: []}]
+    description: Public endpoint. No access token is required.
     parameters:
       - in: query
         name: categoryId
@@ -29,7 +29,6 @@ collection:
                 data:
                   type: array
                   items: {$ref: ../components/schemas.yaml#/Product}
-      '401': {description: Missing or invalid access token.}
       '422': {description: Invalid query parameters.}
   post:
     tags: [Products]
