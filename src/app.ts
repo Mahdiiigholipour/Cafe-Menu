@@ -1,9 +1,9 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import env from "./config/env";
 import { errorHandler } from "./common/middlewares/error-handler.middleware";
 import { notFoundHandler } from "./common/middlewares/not-found.middleware";
-import env from "./config/env";
 import { AppRouter } from "./router";
 
 const app = express();
@@ -23,8 +23,14 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// Error handlers
-app.use(notFoundHandler);
-app.use(errorHandler);
 
 export default app;
+
+/**
+ * Registers terminal error middleware after all application routes,
+ * including optional integrations such as Swagger UI, have been mounted.
+ */
+export function registerErrorHandlers(): void {
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+}
