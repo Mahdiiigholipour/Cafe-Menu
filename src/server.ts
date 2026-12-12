@@ -1,6 +1,6 @@
 import http from "http";
 import "reflect-metadata";
-import app from "./app";
+import app, { registerErrorHandlers } from "./app";
 import env from "./config/env";
 import { AppDataSource } from "./database/data-source";
 import { setupSwagger } from "./config/swagger";
@@ -9,6 +9,7 @@ let isShuttingDown = false;
 async function bootstrap() {
   try {
     await setupSwagger(app);
+    registerErrorHandlers();
     console.log("Swagger documentation initialized.");
 
     await AppDataSource.initialize();
