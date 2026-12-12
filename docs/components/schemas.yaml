@@ -40,6 +40,66 @@ LoginResponse:
         fullName:
           type: string
           nullable: true
+User:
+  type: object
+  required: [id, username, isActive, createdAt, updatedAt]
+  properties:
+    id:
+      type: string
+      format: uuid
+    username:
+      type: string
+      minLength: 3
+      maxLength: 50
+      pattern: '^[a-z0-9_]+$'
+    isActive:
+      type: boolean
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+CreateUserRequest:
+  type: object
+  additionalProperties: false
+  required: [username, password]
+  properties:
+    username:
+      type: string
+      minLength: 3
+      maxLength: 50
+      pattern: '^[a-z0-9_]+$'
+      description: Trimmed and converted to lowercase by the API.
+      example: cafe_staff
+    password:
+      type: string
+      minLength: 8
+      maxLength: 72
+      format: password
+      description: Maximum 72 UTF-8 bytes.
+    isActive:
+      type: boolean
+      default: true
+UpdateUserRequest:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    username:
+      type: string
+      minLength: 3
+      maxLength: 50
+      pattern: '^[a-z0-9_]+$'
+      description: Trimmed and converted to lowercase by the API.
+    password:
+      type: string
+      minLength: 8
+      maxLength: 72
+      format: password
+      description: Maximum 72 UTF-8 bytes.
+    isActive:
+      type: boolean
 Category:
   type: object
   required: [id, name, description, image, isActive, createdAt, updatedAt]
