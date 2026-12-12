@@ -4,9 +4,8 @@ import { deleteUploadedFile } from "../../common/utils/file.util";
 import env from "../../config/env";
 import { CategoriesMessages } from "./categories.messages";
 import { CategoriesRepository } from "./categories.repository";
+import { CreateCategoryDto, UpdateCategoryDto } from "./categories.schema";
 import { CategoryEntity } from "./category.entity";
-import { CreateCategoryDto } from "./schemas/create-category.schema";
-import { UpdateCategoryDto } from "./schemas/update-category.schema";
 import { CategoriesResponse } from "./types/category-response.interface";
 
 export class CategoriesService {
@@ -41,9 +40,13 @@ export class CategoriesService {
       const existCategory = await this.repository.findByName(dto.name);
       if (existCategory)
         throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
+      category.name = dto.name;
     }
 
-    const updated = await this.repository.update(category, dto);
+    if (dto.description !== undefined) category.description = dto.description;
+    if (dto.isActive !== undefined) category.isActive = dto.isActive;
+
+    const updated = await this.repository.update(category);
     return this.toResponse(updated);
   }
 
