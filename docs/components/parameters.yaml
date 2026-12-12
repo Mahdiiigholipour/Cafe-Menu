@@ -14,3 +14,11 @@ ProductId:
   schema:
     type: string
     format: uuid
+UserId:
+  name: id
+  in: path
+  required: true
+  description: User UUID (version 4).
+  schema:
+    type: string
+    format: uuid
