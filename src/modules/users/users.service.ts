@@ -30,7 +30,7 @@ export class UsersService {
     return this.toResponse(user);
   }
 
-  public async findAll(): Promise<UsersResponse[]> {
+  public async list(): Promise<UsersResponse[]> {
     const users = await this.usersRepository.findAll();
     return users.map((user) => this.toResponse(user));
   }
