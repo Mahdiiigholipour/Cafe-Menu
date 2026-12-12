@@ -13,6 +13,11 @@ export async function setupSwagger(app: Express): Promise<void> {
 
   app.use(
     "/api-docs",
+    (_req, res, next) => {
+      // Swagger UI injects an inline initializer; relax only this route CSP.
+      res.removeHeader("Content-Security-Policy");
+      next();
+    },
     swaggerUi.serve,
     swaggerUi.setup(apiDocument, {
       explorer: false,
