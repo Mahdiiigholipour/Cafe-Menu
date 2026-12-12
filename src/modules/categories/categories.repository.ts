@@ -1,10 +1,7 @@
 import { FindOptionsWhere, Repository } from "typeorm";
 import { ProductEntity } from "../products/product.entity";
 import { CategoryEntity } from "./category.entity";
-import {
-  CreateCategoryDataType,
-  UpdateCategoryDataType,
-} from "./types/category-repository.types";
+import { CreateCategoryDataType } from "./types/category-repository.types";
 
 export class CategoriesRepository {
   constructor(
@@ -33,11 +30,7 @@ export class CategoriesRepository {
     return this.repository.save(category);
   }
 
-  async update(category: CategoryEntity, data: UpdateCategoryDataType) {
-    if (data.description !== undefined) category.description = data.description;
-    if (data.name !== undefined) category.name = data.name;
-    if (data.isActive !== undefined) category.isActive = data.isActive;
-
+  async update(category: CategoryEntity) {
     return this.repository.save(category);
   }
 

@@ -1,31 +1,33 @@
-import { Request, Response } from "express";
+import { RequestHandler } from "express";
 import { UploadsMessages } from "../../common/constants/uploads.messages";
 import { BadRequestError } from "../../common/errors";
 import { IdInParamsDto } from "../../common/validations/id-in-params.schema";
 import { CategoriesMessages } from "./categories.messages";
+import {
+  CreateCategoryDto,
+  FilterCategoriesDto,
+  UpdateCategoryDto,
+} from "./categories.schema";
 import { CategoriesService } from "./categories.service";
-import { CreateCategoryDto } from "./schemas/create-category.schema";
-import { FilterCategoriesDto } from "./schemas/filter-categories.schema";
-import { UpdateCategoryDto } from "./schemas/update-category.schema";
 
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
-  getCategoriesList = async (req: Request, res: Response) => {
+  getCategoriesList: RequestHandler = async (_req, res) => {
     const query: FilterCategoriesDto = res.locals.validatedQuery;
     const categories = await this.categoriesService.list(query.isActive);
 
     return res.status(200).json({ success: true, data: categories });
   };
 
-  getCategoryById = async (req: Request, res: Response) => {
+  getCategoryById: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
     const category = await this.categoriesService.getById(params.id);
 
     return res.status(200).json({ success: true, data: category });
   };
 
-  createCategory = async (req: Request, res: Response) => {
+  createCategory: RequestHandler = async (_req, res) => {
     const createDto: CreateCategoryDto = res.locals.validatedBody;
     const category = await this.categoriesService.create(createDto);
 
@@ -36,7 +38,7 @@ export class CategoriesController {
     });
   };
 
-  updateCategory = async (req: Request, res: Response) => {
+  updateCategory: RequestHandler = async (_req, res) => {
     const updateDto: UpdateCategoryDto = res.locals.validatedBody;
     const params: IdInParamsDto = res.locals.validatedParams;
     const category = await this.categoriesService.update(params.id, updateDto);
@@ -48,7 +50,7 @@ export class CategoriesController {
     });
   };
 
-  deleteCategory = async (req: Request, res: Response) => {
+  deleteCategory: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
     await this.categoriesService.delete(params.id);
 
@@ -57,7 +59,7 @@ export class CategoriesController {
       .json({ success: true, message: CategoriesMessages.CATEGORY_DELETED });
   };
 
-  uploadCategoryImage = async (req: Request, res: Response) => {
+  uploadCategoryImage: RequestHandler = async (req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
 
     if (!req.file) throw new BadRequestError(UploadsMessages.FILE_REQUIRED);
@@ -74,7 +76,7 @@ export class CategoriesController {
     });
   };
 
-  deleteCategoryImage = async (req: Request, res: Response) => {
+  deleteCategoryImage: RequestHandler = async (_req, res) => {
     const params: IdInParamsDto = res.locals.validatedParams;
 
     const category = await this.categoriesService.removeImage(params.id);
