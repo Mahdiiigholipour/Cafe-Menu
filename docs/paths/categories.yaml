@@ -3,7 +3,7 @@ collection:
     tags: [Categories]
     summary: List categories
     operationId: listCategories
-    security: [{BearerAuth: []}]
+    description: Public endpoint. No access token is required.
     parameters:
       - in: query
         name: isActive
@@ -23,7 +23,6 @@ collection:
                 data:
                   type: array
                   items: {$ref: ../components/schemas.yaml#/Category}
-      '401': {description: Missing or invalid access token.}
       '500': {description: Unexpected server error.}
   post:
     tags: [Categories]
