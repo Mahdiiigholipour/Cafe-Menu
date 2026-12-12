@@ -1,6 +1,6 @@
-import type { Express } from "express";
-import path from "node:path";
 import SwaggerParser from "@apidevtools/swagger-parser";
+import type { Express, NextFunction, Request, Response } from "express";
+import path from "node:path";
 import swaggerUi from "swagger-ui-express";
 
 /**
@@ -13,7 +13,7 @@ export async function setupSwagger(app: Express): Promise<void> {
 
   app.use(
     "/api-docs",
-    (_req, res, next) => {
+    (_req: Request, res: Response, next: NextFunction) => {
       // Swagger UI injects an inline initializer; relax only this route CSP.
       res.removeHeader("Content-Security-Policy");
       next();
