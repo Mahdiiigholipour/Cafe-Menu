@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Cafe Menu API
+  version: 1.0.0
+  description: |
+    REST API for managing a cafe menu, staff authentication, categories,
+    products, and cafe settings.
+
+    All protected endpoints require a valid access token in the HTTP
+    Authorization header using the Bearer scheme.
+  contact:
+    name: API Support
+servers:
+  - url: /api
+    description: Current API server
+tags:
+  - name: Health
+    description: Service health
+  - name: Authentication
+    description: Staff authentication
+  - name: Categories
+    description: Menu category management
+  - name: Products
+    description: Menu product management
+  - name: Settings
+    description: Cafe settings
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Check API health
+      operationId: getHealth
+      responses:
+        '200':
+          description: The API process is healthy.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /auth/login:
+    $ref: ./paths/auth.yaml#/login
+  /categories:
+    $ref: ./paths/categories.yaml#/collection
+  /categories/{id}:
+    $ref: ./paths/categories.yaml#/resource
+  /categories/{id}/image:
+    $ref: ./paths/categories.yaml#/image
+  /products:
+    $ref: ./paths/products.yaml#/collection
+  /products/{id}:
+    $ref: ./paths/products.yaml#/resource
+  /products/{id}/image:
+    $ref: ./paths/products.yaml#/image
+  /settings:
+    $ref: ./paths/settings.yaml#/resource
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Paste the access token returned by POST /auth/login.
+  schemas:
+    LoginRequest:
+      $ref: ./components/schemas.yaml#/LoginRequest
+    LoginResponse:
+      $ref: ./components/schemas.yaml#/LoginResponse
+    Category:
+      $ref: ./components/schemas.yaml#/Category
+    Product:
+      $ref: ./components/schemas.yaml#/Product
+    Settings:
+      $ref: ./components/schemas.yaml#/Settings
+    SuccessResponse:
+      $ref: ./components/schemas.yaml#/SuccessResponse
+    ErrorResponse:
+      $ref: ./components/schemas.yaml#/ErrorResponse
+    ValidationErrorResponse:
+      $ref: ./components/schemas.yaml#/ValidationErrorResponse
+    ValidationIssue:
+      $ref: ./components/schemas.yaml#/ValidationIssue
