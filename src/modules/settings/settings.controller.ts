@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { RequestHandler } from "express";
 import { UploadsMessages } from "../../common/constants/uploads.messages";
 import { BadRequestError } from "../../common/errors";
 import { SettingsMessages } from "./settings.messages";
@@ -8,12 +8,12 @@ import { SettingsService } from "./settings.service";
 export class SettingsController {
   constructor(private readonly settingsService: SettingsService) {}
 
-  getSettings = async (_req: Request, res: Response) => {
+  getSettings: RequestHandler = async (_req, res) => {
     const settings = await this.settingsService.get();
     return res.status(200).json({ success: true, data: settings });
   };
 
-  updateSettings = async (_req: Request, res: Response) => {
+  updateSettings: RequestHandler = async (_req, res) => {
     const dto: UpdateSettingsDto = res.locals.validatedBody;
     const settings = await this.settingsService.update(dto);
 
@@ -24,7 +24,7 @@ export class SettingsController {
     });
   };
 
-  setLogo = async (req: Request, res: Response) => {
+  setLogo: RequestHandler = async (req, res) => {
     if (!req.file) throw new BadRequestError(UploadsMessages.FILE_REQUIRED);
 
     const settings = await this.settingsService.setLogo(req.file.path);
@@ -35,7 +35,7 @@ export class SettingsController {
     });
   };
 
-  removeLogo = async (req: Request, res: Response) => {
+  removeLogo: RequestHandler = async (_req, res) => {
     const settings = await this.settingsService.removeLogo();
     return res.status(200).json({
       success: true,
