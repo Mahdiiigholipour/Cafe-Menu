@@ -48,7 +48,7 @@ collection:
           application/json:
             schema:
               type: object
-              required: [success, message]
+              required: [success, message, data]
               properties:
                 success: {type: boolean, enum: [true]}
                 message: {type: string}
@@ -170,12 +170,12 @@ image:
     security: [{BearerAuth: []}]
     responses:
       '200':
-        description: Image removed.
+        description: Image removed. The data field is omitted if the category had no image.
         content:
           application/json:
             schema:
               type: object
-              required: [success, message, data]
+              required: [success, message]
               properties:
                 success: {type: boolean, enum: [true]}
                 message: {type: string}
