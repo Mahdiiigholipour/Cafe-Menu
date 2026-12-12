@@ -27,6 +27,9 @@ tags:
 paths:
   /health:
     get:
+      servers:
+        - url: /
+          description: Root application server
       tags: [Health]
       summary: Check API health
       operationId: getHealth
