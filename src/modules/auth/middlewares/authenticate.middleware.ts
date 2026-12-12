@@ -19,7 +19,7 @@ export function createAuthenticate(usersService: UsersService) {
     if (!user || !user.isActive)
       throw new UnauthorizedError(AuthMessages.AUTHENTICATION_REQUIRED);
 
-    req.user = { id: user.id, role: user.role, username: user.username };
+    req.user = { id: user.id, username: user.username };
     next();
   };
 }

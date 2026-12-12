@@ -21,9 +21,6 @@ export class AuthService {
       user: {
         id: user.id,
         username: user.username,
-        role: user.role,
-        avatar: user.avatar,
-        fullName: user.fullName,
       },
     };
   }

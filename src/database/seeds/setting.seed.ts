@@ -11,10 +11,6 @@ export async function seedSetting(manager: EntityManager) {
 
   const defaultSetting = settingRepository.create({
     cafeName: "Cafe",
-    servicePercent: 0,
-    taxPercent: 0,
-    openingTime: "09:00:00",
-    closingTime: "23:00:00",
   });
 
   await settingRepository.save(defaultSetting);

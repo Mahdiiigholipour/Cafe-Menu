@@ -3,14 +3,12 @@ import { seedAdmin } from "./admin.seed";
 import { seedCategories } from "./categories.seed";
 import { seedProducts } from "./products.seed";
 import { seedSetting } from "./setting.seed";
-import { seedStaff } from "./staff.seed";
 
 async function seed() {
   try {
     await AppDataSource.initialize();
     await AppDataSource.transaction(async (manager) => {
       await seedAdmin(manager);
-      await seedStaff(manager);
       await seedSetting(manager);
       await seedCategories(manager);
       await seedProducts(manager);
