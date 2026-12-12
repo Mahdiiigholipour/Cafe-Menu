@@ -1,0 +1,166 @@
+LoginRequest:
+  type: object
+  additionalProperties: false
+  required: [username, password]
+  properties:
+    username:
+      type: string
+      minLength: 5
+      maxLength: 20
+      description: Staff username.
+      example: cafe_admin
+    password:
+      type: string
+      maxLength: 72
+      description: Account password.
+      format: password
+      example: "ChangeMe123!"
+LoginResponse:
+  type: object
+  required: [accessToken, user]
+  properties:
+    accessToken:
+      type: string
+      description: Signed JWT access token.
+    user:
+      type: object
+      required: [id, username, role, avatar, fullName]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        role:
+          type: string
+          description: Role assigned to the authenticated staff account.
+        avatar:
+          type: string
+          nullable: true
+        fullName:
+          type: string
+          nullable: true
+Category:
+  type: object
+  required: [id, name, description, image, isActive, createdAt, updatedAt]
+  properties:
+    id:
+      type: string
+      format: uuid
+    name:
+      type: string
+      maxLength: 100
+    description:
+      type: string
+      nullable: true
+    image:
+      type: string
+      nullable: true
+      description: Relative path under the uploads directory.
+    isActive:
+      type: boolean
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+Product:
+  type: object
+  required: [id, name, price, description, image, isActive, categoryId, category, createdAt, updatedAt]
+  properties:
+    id:
+      type: string
+      format: uuid
+    name:
+      type: string
+      maxLength: 100
+    price:
+      type: integer
+      minimum: 1
+      description: Price in the application's configured currency unit.
+    description:
+      type: string
+      nullable: true
+    image:
+      type: string
+      nullable: true
+      description: Relative path under the uploads directory.
+    isActive:
+      type: boolean
+    categoryId:
+      type: string
+      format: uuid
+    category:
+      type: object
+      nullable: true
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+Settings:
+  type: object
+  required: [cafeName, updatedAt]
+  properties:
+    cafeName:
+      type: string
+      maxLength: 100
+    updatedAt:
+      type: string
+      format: date-time
+SuccessResponse:
+  type: object
+  required: [success]
+  properties:
+    success:
+      type: boolean
+      enum: [true]
+    message:
+      type: string
+    data:
+      description: Endpoint-specific response payload.
+ErrorResponse:
+  type: object
+  required: [success, error]
+  properties:
+    success:
+      type: boolean
+      enum: [false]
+    error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: NOT_FOUND
+        message:
+          type: string
+        details:
+          nullable: true
+          description: Present for validation errors when applicable.
+        stack:
+          type: string
+          description: Included only when NODE_ENV is development.
+ValidationErrorResponse:
+  allOf:
+    - $ref: '#/ErrorResponse'
+  description: Validation failure response.
+ValidationIssue:
+  type: object
+  required: [field, message]
+  properties:
+    field:
+      type: string
+      example: name
+    message:
+      type: string
+      example: Invalid input
