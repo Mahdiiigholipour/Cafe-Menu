@@ -145,8 +145,10 @@ ErrorResponse:
         message:
           type: string
         details:
-          nullable: true
-          description: Present for validation errors when applicable.
+          type: array
+          items:
+            $ref: '#/ValidationIssue'
+          description: Validation issues. Present for validation errors when applicable.
         stack:
           type: string
           description: Included only when NODE_ENV is development.
