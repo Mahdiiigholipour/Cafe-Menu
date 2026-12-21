@@ -1,16 +1,16 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import env from "./config/env";
 import { errorHandler } from "./common/middlewares/error-handler.middleware";
 import { notFoundHandler } from "./common/middlewares/not-found.middleware";
+import env from "./config/env";
 import { AppRouter } from "./router";
 
 const app = express();
 
 // Security middlewares
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: env.FRONTEND_BASE_URL }));
 app.use("/uploads", express.static(env.UPLOADS_DIR));
 
 // Body parsers
@@ -22,7 +22,6 @@ app.use("/api", AppRouter);
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
-
 
 export default app;
 
