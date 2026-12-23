@@ -22,8 +22,13 @@ export class CategoriesService {
   }
 
   public async create(dto: CreateCategoryDto) {
-    const existCategory = await this.repository.findByName(dto.name);
-    if (existCategory)
+    const existByPersianName = await this.repository.findByPersianName(
+      dto.persianName,
+    );
+    const existByEnglishName = await this.repository.findByEnglishName(
+      dto.englishName,
+    );
+    if (existByEnglishName || existByPersianName)
       throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
 
     const created = await this.repository.create(dto);
@@ -34,13 +39,27 @@ export class CategoriesService {
     const category = await this.getEntityOrThrow(id);
 
     if (
-      dto.name !== undefined &&
-      dto.name.toLowerCase() !== category.name.toLowerCase()
+      dto.englishName !== undefined &&
+      dto.englishName.toLowerCase() !== category.englishName.toLowerCase()
     ) {
-      const existCategory = await this.repository.findByName(dto.name);
+      const existCategory = await this.repository.findByEnglishName(
+        dto.englishName,
+      );
       if (existCategory)
         throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
-      category.name = dto.name;
+      category.englishName = dto.englishName;
+    }
+
+    if (
+      dto.persianName !== undefined &&
+      dto.persianName.toLowerCase() !== category.persianName.toLowerCase()
+    ) {
+      const existCategory = await this.repository.findByPersianName(
+        dto.persianName,
+      );
+      if (existCategory)
+        throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
+      category.persianName = dto.persianName;
     }
 
     if (dto.description !== undefined) category.description = dto.description;
@@ -87,7 +106,8 @@ export class CategoriesService {
   private toResponse(category: CategoryEntity): CategoriesResponse {
     return {
       id: category.id,
-      name: category.name,
+      englishName: category.englishName,
+      persianName: category.persianName,
       description: category.description,
       image: category.image,
       isActive: category.isActive,

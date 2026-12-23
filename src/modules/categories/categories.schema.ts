@@ -3,7 +3,8 @@ import { ValidationMessages } from "../../common/constants/validation.messages";
 
 export const CreateCategorySchema = z
   .object({
-    name: z.string().trim().min(2).max(100),
+    englishName: z.string().trim().min(2).max(100),
+    persianName: z.string().trim().min(2).max(100).default(""),
     description: z.string().trim().max(255).nullable().default(null),
   })
   .strict();
@@ -17,7 +18,8 @@ export const FilterCategoriesSchema = z.object({
 
 export const UpdateCategorySchema = z
   .object({
-    name: z.string().trim().min(2).max(100).optional(),
+    englishName: z.string().trim().min(2).max(100).optional(),
+    persianName: z.string().trim().min(2).max(100).optional(),
     description: z.string().trim().max(255).nullable().optional(),
     isActive: z.boolean().optional(),
   })

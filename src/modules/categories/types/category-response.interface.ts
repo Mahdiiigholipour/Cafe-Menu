@@ -1,6 +1,7 @@
 export interface CategoriesResponse {
   id: string;
-  name: string;
+  englishName: string;
+  persianName: string | null;
   description: string | null;
   image: string | null;
   isActive: boolean;
