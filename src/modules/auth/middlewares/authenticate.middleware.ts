@@ -13,13 +13,13 @@ export function createAuthenticate(usersService: UsersService) {
     if (!match)
       throw new UnauthorizedError(AuthMessages.AUTHENTICATION_REQUIRED);
 
-    const { sub } = verifyAccessToken(match[1]);
+    const { sub, role } = verifyAccessToken(match[1]);
 
     const user = await usersService.findById(sub);
     if (!user || !user.isActive)
       throw new UnauthorizedError(AuthMessages.AUTHENTICATION_REQUIRED);
 
-    req.user = { id: user.id, username: user.username };
+    req.user = { id: user.id, username: user.username, role };
     next();
   };
 }

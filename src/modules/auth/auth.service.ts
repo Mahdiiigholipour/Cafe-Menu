@@ -17,10 +17,11 @@ export class AuthService {
       throw new UnauthorizedError(AuthMessages.INVALID_CREDENTIALS);
 
     return {
-      accessToken: signAccessToken(user.id),
+      accessToken: signAccessToken(user.id, user.role),
       user: {
         id: user.id,
         username: user.username,
+        role: user.role,
       },
     };
   }
