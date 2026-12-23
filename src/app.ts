@@ -9,7 +9,7 @@ import { AppRouter } from "./router";
 const app = express();
 
 // Security middlewares
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: "same-site" } }));
 app.use(cors({ origin: env.FRONTEND_BASE_URL }));
 app.use("/uploads", express.static(env.UPLOADS_DIR));
 
