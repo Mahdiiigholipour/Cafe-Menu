@@ -5,7 +5,10 @@ import { ProductEntity } from "../products/product.entity";
 @Entity("categories")
 export class CategoryEntity extends AppBaseEntity {
   @Column({ type: "varchar", length: 100 })
-  name!: string;
+  englishName!: string;
+
+  @Column({ type: "varchar", length: 100, nullable: true })
+  persianName!: string;
 
   @Column({ type: "varchar", length: 255, nullable: true })
   description!: string | null;
