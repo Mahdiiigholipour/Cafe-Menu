@@ -1,4 +1,5 @@
 import { Column, Entity } from "typeorm";
+import { UserRole } from "../../../common/constants/user-role.const";
 import { AppBaseEntity } from "../../../common/entities/base.entity";
 
 @Entity("users")
@@ -11,4 +12,12 @@ export class UserEntity extends AppBaseEntity {
 
   @Column({ type: "boolean", default: true })
   isActive!: boolean;
+
+  @Column({
+    type: "varchar",
+    length: 30,
+    enum: UserRole,
+    default: UserRole.ADMIN,
+  })
+  role!: UserRole;
 }
