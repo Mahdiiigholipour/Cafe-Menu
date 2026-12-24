@@ -84,7 +84,8 @@ export class CategoriesService {
 
     const relativePath = path.relative(env.UPLOADS_DIR, filePath);
     const oldImage = category.image;
-    const updated = await this.repository.updateImage(category, relativePath);
+    category.image = relativePath;
+    const updated = await this.repository.update(category);
 
     if (oldImage) await deleteUploadedFile(oldImage);
 
@@ -97,7 +98,8 @@ export class CategoriesService {
     if (!category.image) return;
 
     const oldImage = category.image;
-    const updated = await this.repository.updateImage(category, null);
+    category.image = null;
+    const updated = await this.repository.update(category);
     await deleteUploadedFile(oldImage);
 
     return this.toResponse(updated);

@@ -40,14 +40,6 @@ export class CategoriesRepository {
     return this.repository.save(category);
   }
 
-  async updateImage(
-    category: CategoryEntity,
-    image: string | null,
-  ): Promise<CategoryEntity> {
-    category.image = image;
-    return this.repository.save(category);
-  }
-
   async delete(category: CategoryEntity): Promise<CategoryEntity> {
     return this.repository.remove(category);
   }
