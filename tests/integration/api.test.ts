@@ -1,13 +1,13 @@
 import "reflect-metadata";
 import request from "supertest";
-import { beforeAll, beforeEach, afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import app, { registerErrorHandlers } from "../../src/app";
+import { hashPassword } from "../../src/common/utils/password.util";
 import { AppDataSource } from "../../src/database/data-source";
 import { CategoryEntity } from "../../src/modules/categories/category.entity";
 import { ProductEntity } from "../../src/modules/products/product.entity";
 import { SettingsEntity } from "../../src/modules/settings/settings.entity";
 import { UserEntity } from "../../src/modules/users/entities/user.entity";
-import { hashPassword } from "../../src/common/utils/password.util";
 
 describe("HTTP API integration", () => {
   let accessToken: string;
@@ -46,9 +46,12 @@ describe("HTTP API integration", () => {
   });
 
   it("serves the health endpoint", async () => {
-    await request(app).get("/health").expect(200).expect(({ body }) => {
-      expect(body).toEqual({ status: "ok" });
-    });
+    await request(app)
+      .get("/health")
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body).toEqual({ status: "ok" });
+      });
   });
 
   it("rejects protected endpoints without a bearer token", async () => {
@@ -73,16 +76,26 @@ describe("HTTP API integration", () => {
       .send({ name: "Coffee" })
       .expect(201);
 
-    expect(created.body.data).toMatchObject({ name: "Coffee", description: null });
-    await request(app).get("/api/categories").expect(200).expect(({ body }) => {
-      expect(body.data).toHaveLength(1);
-      expect(body.data[0].name).toBe("Coffee");
+    expect(created.body.data).toMatchObject({
+      name: "Coffee",
+      description: null,
     });
+    await request(app)
+      .get("/api/categories")
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body.data).toHaveLength(1);
+        expect(body.data[0].name).toBe("Coffee");
+      });
   });
 
   it("creates products only for an existing category and supports public search", async () => {
     const category = await AppDataSource.getRepository(CategoryEntity).save(
-      AppDataSource.getRepository(CategoryEntity).create({ name: "Coffee", description: null, isActive: true }),
+      AppDataSource.getRepository(CategoryEntity).create({
+        englishName: "Coffee",
+        description: null,
+        isActive: true,
+      }),
     );
 
     await request(app)
@@ -91,10 +104,17 @@ describe("HTTP API integration", () => {
       .send({ name: "Latte", price: 180, categoryId: category.id })
       .expect(201);
 
-    await request(app).get("/api/products?search=latte").expect(200).expect(({ body }) => {
-      expect(body.data).toHaveLength(1);
-      expect(body.data[0]).toMatchObject({ name: "Latte", price: 180, category: { name: "Coffee" } });
-    });
+    await request(app)
+      .get("/api/products?search=latte")
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body.data).toHaveLength(1);
+        expect(body.data[0]).toMatchObject({
+          name: "Latte",
+          price: 180,
+          category: { name: "Coffee" },
+        });
+      });
   });
 
   it("creates, updates and deletes staff users without exposing credentials", async () => {
@@ -120,7 +140,9 @@ describe("HTTP API integration", () => {
 
   it("reads and updates cafe settings", async () => {
     await AppDataSource.getRepository(SettingsEntity).save(
-      AppDataSource.getRepository(SettingsEntity).create({ cafeName: "Cafe One" }),
+      AppDataSource.getRepository(SettingsEntity).create({
+        cafeName: "Cafe One",
+      }),
     );
 
     await request(app)
@@ -138,9 +160,12 @@ describe("HTTP API integration", () => {
   });
 
   it("returns a structured 404 response for unknown routes", async () => {
-    await request(app).get("/api/does-not-exist").expect(404).expect(({ body }) => {
-      expect(body.success).toBe(false);
-      expect(body.error.code).toBeTruthy();
-    });
+    await request(app)
+      .get("/api/does-not-exist")
+      .expect(404)
+      .expect(({ body }) => {
+        expect(body.success).toBe(false);
+        expect(body.error.code).toBeTruthy();
+      });
   });
 });

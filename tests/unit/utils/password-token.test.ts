@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { comparePassword, hashPassword, isValidBcryptPassword } from "../../../src/common/utils/password.util";
-import { signAccessToken, verifyAccessToken } from "../../../src/common/utils/token.util";
+import { UserRole } from "../../../src/common/constants/user-role.const";
 import { UnauthorizedError } from "../../../src/common/errors";
+import {
+  comparePassword,
+  hashPassword,
+  isValidBcryptPassword,
+} from "../../../src/common/utils/password.util";
+import {
+  signAccessToken,
+  verifyAccessToken,
+} from "../../../src/common/utils/token.util";
 
 describe("password utilities", () => {
   it("checks bcrypt's 72-byte limit, including multibyte characters", () => {
@@ -20,13 +28,15 @@ describe("password utilities", () => {
 
 describe("JWT utilities", () => {
   it("signs and verifies an access token", () => {
-    const token = signAccessToken("user-123");
+    const token = signAccessToken("user-123", UserRole.ADMIN);
     expect(verifyAccessToken(token)).toEqual({ sub: "user-123" });
   });
 
   it("rejects malformed or tampered tokens", () => {
     expect(() => verifyAccessToken("not-a-jwt")).toThrow(UnauthorizedError);
-    const token = signAccessToken("user-123");
-    expect(() => verifyAccessToken(token + "tampered")).toThrow(UnauthorizedError);
+    const token = signAccessToken("user-123", UserRole.ADMIN);
+    expect(() => verifyAccessToken(token + "tampered")).toThrow(
+      UnauthorizedError,
+    );
   });
 });
