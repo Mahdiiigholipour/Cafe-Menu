@@ -4,14 +4,11 @@ import { CategoryEntity } from "../categories/category.entity";
 
 @Entity("products")
 export class ProductEntity extends AppBaseEntity {
-  // @Column({ type: "varchar", nullable: true, length: 100 })
-  // englishName!: string | null;
-
-  // @Column({ type: "varchar", length: 100, nullable: true })
-  // persianName!: string | null;
-
   @Column({ type: "varchar", length: 100 })
-  name!: string;
+  englishName!: string;
+
+  @Column({ type: "varchar", length: 100, nullable: true })
+  persianName!: string | null;
 
   @Column({ type: "int", unsigned: true })
   price!: number;
