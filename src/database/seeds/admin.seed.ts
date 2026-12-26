@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { EntityManager } from "typeorm";
+import { UserRole } from "../../common/constants/user-role.const";
 import { hashPassword } from "../../common/utils/password.util";
 import env from "../../config/env";
 import { UserEntity } from "../../modules/users/entities/user.entity";
@@ -23,6 +24,7 @@ export async function seedAdmin(manager: EntityManager) {
   const admin = userRepository.create({
     username: adminUsername,
     password: hashedPassword,
+    role: UserRole.SUPER_ADMIN,
   });
 
   await userRepository.save(admin);
