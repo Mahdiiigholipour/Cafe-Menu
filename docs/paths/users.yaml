@@ -5,8 +5,8 @@ collection:
     operationId: createUser
     description: |
       Creates a user account. The password is hashed before it is stored and is
-      never included in the response. Any authenticated user can currently call
-      this endpoint; the route does not enforce an administrator role.
+      never included in the response. Only users with the SUPER_ADMIN role can
+      access user-management endpoints.
     security: [{BearerAuth: []}]
     requestBody:
       required: true
