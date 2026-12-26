@@ -12,8 +12,7 @@ describe("CategoriesService", () => {
   const repository = {
     findAll: vi.fn(),
     findById: vi.fn(),
-    findByPersianName: vi.fn(),
-    findByEnglishName: vi.fn(),
+    findByName: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
@@ -73,48 +72,49 @@ describe("CategoriesService", () => {
     const persianName = "قهوه";
     const englishName = "coffee";
 
-    repository.findByPersianName.mockResolvedValue(category);
-    repository.findByEnglishName.mockResolvedValue(null);
+    repository.findByName.mockResolvedValue(category);
 
     await expect(
       service.create({
         persianName,
         englishName,
         description: null,
-      } as any),
+      }),
     ).rejects.toBeInstanceOf(ConflictError);
 
     expect(repository.create).not.toHaveBeenCalled();
-    expect(repository.findByPersianName).toHaveBeenCalledWith(persianName);
-    expect(repository.findByEnglishName).toHaveBeenCalledWith(englishName);
+    expect(repository.findByName).toHaveBeenCalledWith(
+      englishName,
+      persianName,
+    );
   });
 
   it("prevents duplicate english category creation", async () => {
     const persianName = "قهوه";
     const englishName = "coffee";
 
-    repository.findByPersianName.mockResolvedValue(null);
-    repository.findByEnglishName.mockResolvedValue(category);
+    repository.findByName.mockResolvedValue(category);
 
     await expect(
       service.create({
         persianName,
         englishName,
         description: null,
-      } as any),
+      }),
     ).rejects.toBeInstanceOf(ConflictError);
 
     expect(repository.create).not.toHaveBeenCalled();
-    expect(repository.findByPersianName).toHaveBeenCalledWith(persianName);
-    expect(repository.findByEnglishName).toHaveBeenCalledWith(englishName);
+    expect(repository.findByName).toHaveBeenCalledWith(
+      englishName,
+      persianName,
+    );
   });
 
   it("creates a category when its names are unique", async () => {
     const persianName = "قهوه";
     const englishName = "coffee";
 
-    repository.findByPersianName.mockResolvedValue(null);
-    repository.findByEnglishName.mockResolvedValue(null);
+    repository.findByName.mockResolvedValue(null);
     repository.create.mockResolvedValue(category);
 
     await expect(
@@ -122,15 +122,17 @@ describe("CategoriesService", () => {
         persianName,
         englishName,
         description: null,
-      } as any),
+      }),
     ).resolves.toMatchObject({
       id: "category-1",
       persianName: "قهوه",
       englishName: "coffee",
     });
 
-    expect(repository.findByPersianName).toHaveBeenCalledWith(persianName);
-    expect(repository.findByEnglishName).toHaveBeenCalledWith(englishName);
+    expect(repository.findByName).toHaveBeenCalledWith(
+      englishName,
+      persianName,
+    );
     expect(repository.create).toHaveBeenCalled();
   });
 
@@ -139,7 +141,7 @@ describe("CategoriesService", () => {
     repository.update.mockImplementation(async (value) => value);
 
     await expect(
-      service.update("category-1", { isActive: false } as any),
+      service.update("category-1", { isActive: false }),
     ).resolves.toMatchObject({ isActive: false });
 
     expect(repository.findById).toHaveBeenCalledWith("category-1");
@@ -159,37 +161,40 @@ describe("CategoriesService", () => {
     ).resolves.toMatchObject({ description: "something" });
 
     expect(repository.findById).toHaveBeenCalledWith(category.id);
-    expect(repository.findByEnglishName).not.toHaveBeenCalled();
-    expect(repository.findByPersianName).not.toHaveBeenCalled();
+    expect(repository.findByName).not.toHaveBeenCalled();
     expect(repository.update).toHaveBeenCalled();
   });
 
   it("throws a conflict error when renamed persian category names belong to another category", async () => {
     repository.findById.mockResolvedValue(category);
-    repository.findByPersianName.mockResolvedValue(otherCategory);
+    repository.findByName.mockResolvedValue(otherCategory);
 
     await expect(
       service.update(category.id, { persianName: otherCategory.persianName }),
     ).rejects.toBeInstanceOf(ConflictError);
 
     expect(repository.findById).toHaveBeenCalledWith(category.id);
-    expect(repository.findByPersianName).toHaveBeenCalledWith(
+    expect(repository.findByName).toHaveBeenCalledWith(
+      category.englishName,
       otherCategory.persianName,
+      category.id,
     );
     expect(repository.update).not.toHaveBeenCalled();
   });
 
   it("throws a conflict error when renamed english category names belong to another category", async () => {
     repository.findById.mockResolvedValue(category);
-    repository.findByEnglishName.mockResolvedValue(otherCategory);
+    repository.findByName.mockResolvedValue(otherCategory);
 
     await expect(
       service.update(category.id, { englishName: otherCategory.englishName }),
     ).rejects.toBeInstanceOf(ConflictError);
 
     expect(repository.findById).toHaveBeenCalledWith(category.id);
-    expect(repository.findByEnglishName).toHaveBeenCalledWith(
+    expect(repository.findByName).toHaveBeenCalledWith(
       otherCategory.englishName,
+      category.persianName,
+      category.id,
     );
     expect(repository.update).not.toHaveBeenCalled();
   });
