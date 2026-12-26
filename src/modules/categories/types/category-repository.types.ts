@@ -2,9 +2,12 @@ import { CategoryEntity } from "../category.entity";
 
 export type CreateCategoryDataType = Pick<
   CategoryEntity,
-  "name" | "description"
+  "englishName" | "persianName" | "description"
 >;
 
 export type UpdateCategoryDataType = Partial<
-  Pick<CategoryEntity, "name" | "description" | "isActive">
+  Pick<
+    CategoryEntity,
+    "englishName" | "persianName" | "description" | "isActive"
+  >
 >;
