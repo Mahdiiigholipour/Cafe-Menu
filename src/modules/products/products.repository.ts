@@ -1,4 +1,4 @@
-import { FindOptionsWhere, Like, Repository } from "typeorm";
+import { FindOptionsWhere, Like, Not, Repository } from "typeorm";
 import { ProductEntity } from "./product.entity";
 import {
   CreateProductDataType,
@@ -15,10 +15,18 @@ export class ProductsRepository {
     });
   }
 
-  async findByName(name: string) {
+  async findByName(
+    englishName: string,
+    persianName?: string,
+    excludeId?: string,
+  ) {
     return this.repository.findOne({
-      where: { name },
-      relations: { category: true },
+      where: [
+        { englishName, ...(excludeId && { id: Not(excludeId) }) },
+        ...(persianName
+          ? [{ persianName, ...(excludeId && { id: Not(excludeId) }) }]
+          : []),
+      ],
     });
   }
 
@@ -35,7 +43,8 @@ export class ProductsRepository {
     if (filters?.search) {
       const like = Like(`%${filters.search}%`);
       where = [
-        { ...baseWhere, name: like },
+        { ...baseWhere, englishName: like },
+        { ...baseWhere, persianName: like },
         { ...baseWhere, description: like },
       ];
     }
@@ -55,12 +64,7 @@ export class ProductsRepository {
     return this.repository.save(product);
   }
 
-  async delete(id: string) {
-    // Will be complete after orders module developed
-  }
-
-  async updateImage(product: ProductEntity, image: string | null) {
-    product.image = image;
-    return this.repository.save(product);
+  async delete(product: ProductEntity) {
+    return this.repository.remove(product);
   }
 }

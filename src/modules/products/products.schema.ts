@@ -3,7 +3,8 @@ import { ValidationMessages } from "../../common/constants/validation.messages";
 
 export const CreateProductSchema = z
   .object({
-    name: z.string().trim().min(2).max(100),
+    englishName: z.string().trim().min(2).max(100),
+    persianName: z.string().trim().min(2).max(100).nullable().default(null),
     price: z.number().int().positive(),
     categoryId: z.string().uuid(),
     description: z.string().trim().max(500).nullable().default(null),
@@ -21,7 +22,8 @@ export const FilterProductSchema = z.object({
 
 export const UpdateProductSchema = z
   .object({
-    name: z.string().trim().min(2).max(100).optional(),
+    englishName: z.string().trim().min(2).max(100).optional(),
+    persianName: z.string().trim().min(2).max(100).optional(),
     price: z.number().int().positive().optional(),
     categoryId: z.string().uuid().optional(),
     description: z.string().trim().max(500).nullable().optional(),

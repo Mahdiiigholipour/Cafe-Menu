@@ -2,16 +2,19 @@ import { EntityManager } from "typeorm";
 import { CategoryEntity } from "../../modules/categories/category.entity";
 
 const categories = [
-  { name: "Espresso Bar", description: "قهوه‌های اسپرسو" },
-  { name: "Bella Coffee Selection", description: "انتخاب قهوه بلا" },
-  { name: "Latte Collection", description: "انواع لاته" },
-  { name: "Affogato & Coffee Soup", description: "آفوگاتو و سوپ قهوه" },
-  { name: "Manual Brew", description: "قهوه‌های دمی" },
-  { name: "Hot Chocolate & Milk", description: "نوشیدنی‌های گرم بر پایه شیر و شکلات" },
-  { name: "Iced Drinks", description: "نوشیدنی‌های سرد" },
-  { name: "Milkshakes", description: "شیک‌ها" },
-  { name: "Mocktails", description: "ماکتل‌ها" },
-  { name: "Tea & Herbal Infusions", description: "چای و دمنوش" },
+  { englishName: "Espresso Bar", description: "قهوه‌های اسپرسو" },
+  { englishName: "Bella Coffee Selection", description: "انتخاب قهوه بلا" },
+  { englishName: "Latte Collection", description: "انواع لاته" },
+  { englishName: "Affogato & Coffee Soup", description: "آفوگاتو و سوپ قهوه" },
+  { englishName: "Manual Brew", description: "قهوه‌های دمی" },
+  {
+    englishName: "Hot Chocolate & Milk",
+    description: "نوشیدنی‌های گرم بر پایه شیر و شکلات",
+  },
+  { englishName: "Iced Drinks", description: "نوشیدنی‌های سرد" },
+  { englishName: "Milkshakes", description: "شیک‌ها" },
+  { englishName: "Mocktails", description: "ماکتل‌ها" },
+  { englishName: "Tea & Herbal Infusions", description: "چای و دمنوش" },
 ] as const;
 
 /**
@@ -22,7 +25,9 @@ export async function seedCategories(manager: EntityManager): Promise<void> {
   const repository = manager.getRepository(CategoryEntity);
 
   for (const categoryData of categories) {
-    const exists = await repository.existsBy({ name: categoryData.name });
+    const exists = await repository.existsBy({
+      englishName: categoryData.description,
+    });
     if (exists) continue;
 
     const category = repository.create({

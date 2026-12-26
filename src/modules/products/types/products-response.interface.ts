@@ -1,6 +1,7 @@
 export interface ProductsResponse {
   id: string;
-  name: string;
+  englishName: string;
+  persianName: string | null;
   price: number;
   description: string | null;
   image: string | null;
@@ -8,7 +9,8 @@ export interface ProductsResponse {
   categoryId: string;
   category: {
     id: string;
-    name: string;
+    englishName: string;
+    persianName: string | null;
   } | null;
   createdAt: Date;
   updatedAt: Date;

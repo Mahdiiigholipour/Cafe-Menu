@@ -6,12 +6,17 @@ export type FilterProductDataType = Partial<
 
 export type CreateProductDataType = Pick<
   ProductEntity,
-  "name" | "price" | "categoryId" | "description"
+  "persianName" | "englishName" | "price" | "categoryId" | "description"
 >;
 
 export type UpdateProductDataType = Partial<
   Pick<
     ProductEntity,
-    "name" | "price" | "categoryId" | "description" | "isActive"
+    | "persianName"
+    | "englishName"
+    | "price"
+    | "categoryId"
+    | "description"
+    | "isActive"
   >
 >;

@@ -1,7 +1,7 @@
 export const ProductsMessages = {
   PRODUCT_CREATED: "Product created successfully",
   PRODUCT_UPDATED: "Product updated successfully",
-  PRODUCT_DELETED: "Delete products not available",
+  PRODUCT_DELETED: "Product deleted successfully",
 
   PRODUCT_IMAGE_UPDATED: "Product image updated successfully",
   PRODUCT_IMAGE_REMOVED: "Product image removed successfully",
