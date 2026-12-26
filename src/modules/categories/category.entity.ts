@@ -8,7 +8,7 @@ export class CategoryEntity extends AppBaseEntity {
   englishName!: string;
 
   @Column({ type: "varchar", length: 100, nullable: true })
-  persianName!: string;
+  persianName!: string | null;
 
   @Column({ type: "varchar", length: 255, nullable: true })
   description!: string | null;
