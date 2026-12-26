@@ -1,4 +1,4 @@
-import { FindOptionsWhere, Repository } from "typeorm";
+import { FindOptionsWhere, Not, Repository } from "typeorm";
 import { ProductEntity } from "../products/product.entity";
 import { CategoryEntity } from "./category.entity";
 import { CreateCategoryDataType } from "./types/category-repository.types";
@@ -13,12 +13,19 @@ export class CategoriesRepository {
     return this.repository.findOneBy({ id });
   }
 
-  async findByEnglishName(name: string): Promise<CategoryEntity | null> {
-    return this.repository.findOneBy({ englishName: name });
-  }
-
-  async findByPersianName(name: string): Promise<CategoryEntity | null> {
-    return this.repository.findOneBy({ persianName: name });
+  async findByName(
+    englishName: string,
+    persianName?: string,
+    excludeId?: string,
+  ) {
+    return this.repository.findOne({
+      where: [
+        { englishName, ...(excludeId && { id: Not(excludeId) }) },
+        ...(persianName
+          ? [{ persianName, ...(excludeId && { id: Not(excludeId) }) }]
+          : []),
+      ],
+    });
   }
 
   async findAll(filters?: {

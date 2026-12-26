@@ -21,49 +21,44 @@ export class CategoriesService {
     return this.toResponse(category);
   }
 
-  public async create(dto: CreateCategoryDto) {
-    const existByPersianName = await this.repository.findByPersianName(
-      dto.persianName,
+  public async create(data: CreateCategoryDto) {
+    const existsCategory = await this.repository.findByName(
+      data.englishName,
+      data.persianName ?? undefined,
     );
-    const existByEnglishName = await this.repository.findByEnglishName(
-      dto.englishName,
-    );
-    if (existByEnglishName || existByPersianName)
+    if (existsCategory)
       throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
 
-    const created = await this.repository.create(dto);
+    const created = await this.repository.create(data);
     return this.toResponse(created);
   }
 
-  public async update(id: string, dto: UpdateCategoryDto) {
+  public async update(id: string, data: UpdateCategoryDto) {
     const category = await this.getEntityOrThrow(id);
 
-    if (
-      dto.englishName !== undefined &&
-      dto.englishName.toLowerCase() !== category.englishName.toLowerCase()
-    ) {
-      const existCategory = await this.repository.findByEnglishName(
-        dto.englishName,
+    const englishName = data.englishName ?? category.englishName;
+    const persianName = data.persianName ?? category.persianName;
+
+    const englishNameChanged =
+      englishName.toLowerCase() !== category.englishName;
+    const persianNameChanged =
+      persianName?.toLowerCase() !== category.persianName;
+
+    if (englishNameChanged || persianNameChanged) {
+      const existsCategory = await this.repository.findByName(
+        englishName,
+        persianName ?? undefined,
+        category.id,
       );
-      if (existCategory)
+
+      if (existsCategory)
         throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
-      category.englishName = dto.englishName;
     }
 
-    if (
-      dto.persianName !== undefined &&
-      dto.persianName.toLowerCase() !== category.persianName.toLowerCase()
-    ) {
-      const existCategory = await this.repository.findByPersianName(
-        dto.persianName,
-      );
-      if (existCategory)
-        throw new ConflictError(CategoriesMessages.CATEGORY_ALREADY_EXISTS);
-      category.persianName = dto.persianName;
-    }
-
-    if (dto.description !== undefined) category.description = dto.description;
-    if (dto.isActive !== undefined) category.isActive = dto.isActive;
+    if (data.englishName !== undefined) category.englishName = data.englishName;
+    if (data.persianName !== undefined) category.persianName = data.persianName;
+    if (data.description !== undefined) category.description = data.description;
+    if (data.isActive !== undefined) category.isActive = data.isActive;
 
     const updated = await this.repository.update(category);
     return this.toResponse(updated);
