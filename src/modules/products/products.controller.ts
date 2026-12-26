@@ -54,8 +54,14 @@ export class ProductsController {
     });
   };
 
-  deleteProduct: RequestHandler = async (_req, _res) => {
-    throw new BadRequestError(ProductsMessages.PRODUCT_DELETED);
+  deleteProduct: RequestHandler = async (_req, res) => {
+    const { id }: IdInParamsDto = res.locals.validatedParams;
+
+    await this.productsService.delete(id);
+
+    return res
+      .status(200)
+      .json({ success: true, message: ProductsMessages.PRODUCT_DELETED });
   };
 
   updateProductImage: RequestHandler = async (req, res) => {
