@@ -15,7 +15,7 @@ collection:
       - in: query
         name: search
         schema: {type: string, minLength: 1}
-        description: Search products by name.
+        description: Search products by English name, Persian name, or description.
     responses:
       '200':
         description: Product list.
@@ -42,9 +42,10 @@ collection:
           schema:
             type: object
             additionalProperties: false
-            required: [name, price, categoryId]
+            required: [englishName, price, categoryId]
             properties:
-              name: {type: string, minLength: 2, maxLength: 100}
+              englishName: {type: string, minLength: 2, maxLength: 100}
+              persianName: {type: string, nullable: true, minLength: 2, maxLength: 100, default: null}
               price: {type: integer, minimum: 1}
               categoryId: {type: string, format: uuid}
               description: {type: string, nullable: true, maxLength: 500, default: null}
@@ -62,7 +63,7 @@ collection:
                 data: {$ref: ../components/schemas.yaml#/Product}
       '401': {description: Missing or invalid access token.}
       '404': {description: Category not found.}
-      '409': {description: A product with the same name already exists.}
+      '409': {description: A product with the same English or Persian name already exists.}
       '422': {description: Request validation failed.}
 resource:
   parameters:
@@ -99,7 +100,8 @@ resource:
             additionalProperties: false
             minProperties: 1
             properties:
-              name: {type: string, minLength: 2, maxLength: 100}
+              englishName: {type: string, minLength: 2, maxLength: 100}
+              persianName: {type: string, minLength: 2, maxLength: 100}
               price: {type: integer, minimum: 1}
               categoryId: {type: string, format: uuid}
               description: {type: string, nullable: true, maxLength: 500}
@@ -118,20 +120,23 @@ resource:
                 data: {$ref: ../components/schemas.yaml#/Product}
       '401': {description: Missing or invalid access token.}
       '404': {description: Product or referenced category not found.}
-      '409': {description: A product with the same name already exists.}
+      '409': {description: A product with the same English or Persian name already exists.}
       '422': {description: Request validation failed.}
   delete:
     tags: [Products]
     summary: Delete a product
     operationId: deleteProduct
-    description: |
-      This endpoint currently returns HTTP 400 with a product-deleted message.
-      Product deletion is not implemented yet; this behavior is documented as
-      currently implemented rather than presented as a successful deletion.
+    description: Permanently deletes the product and its database record.
     security: [{BearerAuth: []}]
     responses:
-      '400': {description: Deletion is not implemented.}
+      '200':
+        description: Product deleted successfully.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/SuccessResponse
       '401': {description: Missing or invalid access token.}
+      '404': {description: Product not found.}
 image:
   parameters:
     - $ref: ../components/parameters.yaml#/ProductId
