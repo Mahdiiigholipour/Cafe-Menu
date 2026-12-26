@@ -15,12 +15,12 @@ import { ProductsResponse } from "./types/products-response.interface";
 
 export class ProductsService {
   constructor(
-    private readonly productsRepo: ProductsRepository,
+    private readonly repository: ProductsRepository,
     private readonly categoriesService: CategoriesService,
   ) {}
 
   public async list(filters?: FilterProductDto) {
-    const products = await this.productsRepo.findAll(filters);
+    const products = await this.repository.findAll(filters);
     return products.map((product) => this.toResponse(product));
   }
 
@@ -30,45 +30,63 @@ export class ProductsService {
   }
 
   public async create(data: CreateProductDto) {
-    const existsProduct = await this.productsRepo.findByName(data.name);
+    const existsProduct = await this.repository.findByName(
+      data.englishName,
+      data.persianName || "",
+    );
     if (existsProduct)
       throw new ConflictError(ProductsMessages.PRODUCT_ALREADY_EXISTS);
 
-    await this.categoriesService.getById(data.categoryId);
+    const category = await this.categoriesService.getById(data.categoryId);
 
-    const created = await this.productsRepo.create(data);
-    const product = await this.productsRepo.findById(created.id);
-    return this.toResponse(product!);
+    const created = await this.repository.create(data);
+    created.category = category;
+
+    return this.toResponse(created);
   }
 
   public async update(id: string, data: UpdateProductDto) {
     const product = await this.getEntityOrThrow(id);
 
-    if (data.categoryId !== undefined)
-      await this.categoriesService.getById(data.categoryId);
+    const englishName = data.englishName ?? product.englishName;
+    const persianName = data.persianName ?? product.persianName;
 
-    if (
-      data.name !== undefined &&
-      data.name.toLowerCase() !== product.name.toLowerCase()
-    ) {
-      const existsProduct = await this.productsRepo.findByName(data.name);
+    const englishNameChanged =
+      englishName.toLowerCase() !== product.englishName.toLowerCase();
+    const persianNameChanged =
+      persianName?.toLowerCase() !== product.persianName?.toLowerCase();
+
+    if (englishNameChanged || persianNameChanged) {
+      const existsProduct = await this.repository.findByName(
+        englishName,
+        persianName ?? undefined,
+        product.id,
+      );
       if (existsProduct)
         throw new ConflictError(ProductsMessages.PRODUCT_ALREADY_EXISTS);
-
-      product.name = data.name;
     }
 
-    if (data.categoryId !== undefined) product.categoryId = data.categoryId;
+    if (data.englishName !== undefined) product.englishName = data.englishName;
+    if (data.persianName !== undefined) product.persianName = data.persianName;
+
+    if (data.categoryId !== undefined) {
+      const category = await this.categoriesService.getById(data.categoryId);
+      product.categoryId = category.id;
+      product.category = category;
+    }
+
     if (data.description !== undefined) product.description = data.description;
     if (data.price !== undefined) product.price = data.price;
     if (data.isActive !== undefined) product.isActive = data.isActive;
 
-    const updated = await this.productsRepo.update(product);
+    const updated = await this.repository.update(product);
+
     return this.toResponse(updated);
   }
 
   public async delete(id: string) {
-    // Will be complete after orders module developed
+    const product = await this.getEntityOrThrow(id);
+    await this.repository.delete(product);
   }
 
   public async updateImage(id: string, filePath: string) {
@@ -76,7 +94,9 @@ export class ProductsService {
 
     const relativePath = path.relative(env.UPLOADS_DIR, filePath);
     const oldImage = product.image;
-    const updated = await this.productsRepo.updateImage(product, relativePath);
+
+    product.image = relativePath;
+    const updated = await this.repository.update(product);
 
     if (oldImage) await deleteUploadedFile(oldImage);
 
@@ -87,7 +107,9 @@ export class ProductsService {
     const product = await this.getEntityOrThrow(id);
 
     const oldImage = product.image;
-    const updated = await this.productsRepo.updateImage(product, null);
+
+    product.image = null;
+    const updated = await this.repository.update(product);
     if (oldImage) await deleteUploadedFile(oldImage);
 
     return this.toResponse(updated);
@@ -96,14 +118,19 @@ export class ProductsService {
   private toResponse(product: ProductEntity): ProductsResponse {
     return {
       id: product.id,
-      name: product.name,
+      englishName: product.englishName,
+      persianName: product.persianName,
       price: product.price,
       description: product.description,
       image: product.image,
       isActive: product.isActive,
       categoryId: product.categoryId,
       category: product.category
-        ? { id: product.category.id, name: product.category.name }
+        ? {
+            id: product.category.id,
+            englishName: product.category.englishName,
+            persianName: product.category.persianName,
+          }
         : null,
       createdAt: product.createdAt,
       updatedAt: product.updatedAt,
@@ -111,7 +138,7 @@ export class ProductsService {
   }
 
   private async getEntityOrThrow(id: string) {
-    const entity = await this.productsRepo.findById(id);
+    const entity = await this.repository.findById(id);
     if (!entity) throw new NotFoundError(ProductsMessages.PRODUCT_NOT_FOUND);
 
     return entity;
