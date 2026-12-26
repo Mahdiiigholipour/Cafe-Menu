@@ -24,7 +24,7 @@ LoginResponse:
       description: Signed JWT access token.
     user:
       type: object
-      required: [id, username, role, avatar, fullName]
+      required: [id, username, role]
       properties:
         id:
           type: string
@@ -34,12 +34,6 @@ LoginResponse:
         role:
           type: string
           description: Role assigned to the authenticated staff account.
-        avatar:
-          type: string
-          nullable: true
-        fullName:
-          type: string
-          nullable: true
 User:
   type: object
   required: [id, username, isActive, createdAt, updatedAt]
