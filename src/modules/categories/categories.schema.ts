@@ -4,7 +4,7 @@ import { ValidationMessages } from "../../common/constants/validation.messages";
 export const CreateCategorySchema = z
   .object({
     englishName: z.string().trim().min(2).max(100),
-    persianName: z.string().trim().min(2).max(100).optional(),
+    persianName: z.string().trim().min(2).max(100).nullable().default(null),
     description: z.string().trim().max(255).nullable().default(null),
   })
   .strict();
