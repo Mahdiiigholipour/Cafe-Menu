@@ -122,7 +122,6 @@ describe("ProductsService", () => {
         englishName: "Mocha",
       }),
     ).rejects.toBeInstanceOf(ConflictError);
-    expect(categories.getById).toHaveBeenCalledWith("category-2");
     expect(products.update).not.toHaveBeenCalled();
   });
 

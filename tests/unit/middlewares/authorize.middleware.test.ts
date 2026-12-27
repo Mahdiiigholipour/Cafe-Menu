@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UserRole } from "../../../src/common/constants/user-role.const";
 import { ForbiddenError, UnauthorizedError } from "../../../src/common/errors";
 import { AuthUser } from "../../../src/common/interfaces/auth-user.interface";
-import "../../../src/common/types/express-request-type";
 import { authorize } from "../../../src/modules/auth/middlewares/authorization.middleware";
+
 describe("authorize middleware", () => {
   let req: Request;
   let res: Response;
@@ -48,7 +48,7 @@ describe("authorize middleware", () => {
   it("should call next if user has an allowed role", () => {
     req.user = authUser;
 
-    const middleware = authorize(UserRole.SUPER_ADMIN);
+    const middleware = authorize(UserRole.ADMIN);
 
     middleware(req, res, next);
 
