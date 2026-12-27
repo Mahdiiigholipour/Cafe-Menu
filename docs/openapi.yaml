@@ -36,7 +36,7 @@ paths:
       summary: Check API health
       operationId: getHealth
       responses:
-        '200':
+        "200":
           description: The API process is healthy.
           content:
             application/json:
@@ -49,6 +49,8 @@ paths:
                     example: ok
   /auth/login:
     $ref: ./paths/auth.yaml#/login
+  /auth/me:
+    $ref: ./paths/auth.yaml#/me
   /users:
     $ref: ./paths/users.yaml#/collection
   /users/{id}:
@@ -79,6 +81,8 @@ components:
       $ref: ./components/schemas.yaml#/LoginRequest
     LoginResponse:
       $ref: ./components/schemas.yaml#/LoginResponse
+    GetMeResponse:
+      $ref: ./components/schemas.yaml#/GetMeResponse
     User:
       $ref: ./components/schemas.yaml#/User
     CreateUserRequest:

@@ -25,6 +25,7 @@ export class UsersRepository {
         username: true,
         password: true,
         isActive: true,
+        role: true,
       },
     });
   }

@@ -34,6 +34,22 @@ LoginResponse:
         role:
           type: string
           description: Role assigned to the authenticated staff account.
+GetMeResponse:
+  type: object
+  required: [user]
+  properties:
+    user:
+      type: object
+      required: [id, username, role]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        role:
+          type: string
+          description: Role assigned to the authenticated staff account.
 User:
   type: object
   required: [id, username, isActive, createdAt, updatedAt]
@@ -45,7 +61,7 @@ User:
       type: string
       minLength: 3
       maxLength: 50
-      pattern: '^[a-z0-9_]+$'
+      pattern: "^[a-z0-9_]+$"
     isActive:
       type: boolean
     createdAt:
@@ -63,7 +79,7 @@ CreateUserRequest:
       type: string
       minLength: 3
       maxLength: 50
-      pattern: '^[a-z0-9_]+$'
+      pattern: "^[a-z0-9_]+$"
       description: Trimmed and converted to lowercase by the API.
       example: cafe_staff
     password:
@@ -84,7 +100,7 @@ UpdateUserRequest:
       type: string
       minLength: 3
       maxLength: 50
-      pattern: '^[a-z0-9_]+$'
+      pattern: "^[a-z0-9_]+$"
       description: Trimmed and converted to lowercase by the API.
     password:
       type: string
@@ -96,7 +112,17 @@ UpdateUserRequest:
       type: boolean
 Category:
   type: object
-  required: [id, englishName, persianName, description, image, isActive, createdAt, updatedAt]
+  required:
+    [
+      id,
+      englishName,
+      persianName,
+      description,
+      image,
+      isActive,
+      createdAt,
+      updatedAt,
+    ]
   properties:
     id:
       type: string
@@ -129,7 +155,20 @@ Category:
       format: date-time
 Product:
   type: object
-  required: [id, englishName, persianName, price, description, image, isActive, categoryId, category, createdAt, updatedAt]
+  required:
+    [
+      id,
+      englishName,
+      persianName,
+      price,
+      description,
+      image,
+      isActive,
+      categoryId,
+      category,
+      createdAt,
+      updatedAt,
+    ]
   properties:
     id:
       type: string
@@ -220,14 +259,14 @@ ErrorResponse:
         details:
           type: array
           items:
-            $ref: '#/ValidationIssue'
+            $ref: "#/ValidationIssue"
           description: Validation issues. Present for validation errors when applicable.
         stack:
           type: string
           description: Included only when NODE_ENV is development.
 ValidationErrorResponse:
   allOf:
-    - $ref: '#/ErrorResponse'
+    - $ref: "#/ErrorResponse"
   description: Validation failure response.
 ValidationIssue:
   type: object

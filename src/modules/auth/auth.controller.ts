@@ -11,4 +11,9 @@ export class AuthController {
 
     return res.status(200).json({ success: true, data });
   };
+
+  getMe = async (req: Request, res: Response) => {
+    const user = req.user;
+    return res.status(200).json({ success: true, data: user });
+  };
 }

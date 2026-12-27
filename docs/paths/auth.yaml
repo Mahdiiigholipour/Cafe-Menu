@@ -15,7 +15,7 @@ login:
           schema:
             $ref: ../components/schemas.yaml#/LoginRequest
     responses:
-      '200':
+      "200":
         description: Authentication succeeded.
         content:
           application/json:
@@ -28,31 +28,66 @@ login:
                   enum: [true]
                 data:
                   $ref: ../components/schemas.yaml#/LoginResponse
-      '400':
+      "400":
         description: Malformed JSON request body.
         content:
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/ErrorResponse
-      '401':
+      "401":
         description: Invalid username/password or inactive account.
         content:
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/ErrorResponse
-      '422':
+      "422":
         description: Request validation failed.
         content:
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/ValidationErrorResponse
-      '429':
+      "429":
         description: Too many failed login attempts.
         content:
           application/json:
             schema:
               $ref: ../components/schemas.yaml#/ErrorResponse
-      '500':
+      "500":
+        description: Unexpected server error.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
+
+me:
+  get:
+    tags: [Authentication]
+    summary: Get user info
+    operationId: me
+    security: [{ BearerAuth: [] }]
+    description: |
+      Get authenticated user's info like `id`, `username` and `role`.
+    responses:
+      "200":
+        description: Get user info successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success:
+                  type: boolean
+                  enum: [true]
+                data:
+                  $ref: ../components/schemas.yaml#/GetMeResponse
+      "401":
+        description: Invalid username/password or inactive account.
+        content:
+          application/json:
+            schema:
+              $ref: ../components/schemas.yaml#/ErrorResponse
+      "500":
         description: Unexpected server error.
         content:
           application/json:
