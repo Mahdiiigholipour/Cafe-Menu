@@ -5,8 +5,8 @@ collection:
     operationId: createUser
     description: |
       Creates a user account. The password is hashed before it is stored and is
-      never included in the response. Any authenticated user can currently call
-      this endpoint; the route does not enforce an administrator role.
+      never included in the response. Only users with the SUPER_ADMIN role can
+      access user-management endpoints.
     security: [{BearerAuth: []}]
     requestBody:
       required: true
@@ -27,6 +27,7 @@ collection:
                 message: {type: string, example: User created successfully.}
                 data: {$ref: ../components/schemas.yaml#/User}
       '401': {description: Missing, invalid, or inactive-user access token.}
+      '403': {description: Authenticated user does not have the SUPER_ADMIN role.}
       '409': {description: Username is already taken.}
       '422': {description: Request validation failed.}
       '500': {description: Unexpected server error.}
@@ -50,6 +51,7 @@ collection:
                   type: array
                   items: {$ref: ../components/schemas.yaml#/User}
       '401': {description: Missing, invalid, or inactive-user access token.}
+      '403': {description: Authenticated user does not have the SUPER_ADMIN role.}
       '500': {description: Unexpected server error.}
 resource:
   parameters:
@@ -71,6 +73,7 @@ resource:
                 success: {type: boolean, enum: [true]}
                 data: {$ref: ../components/schemas.yaml#/User}
       '401': {description: Missing, invalid, or inactive-user access token.}
+      '403': {description: Authenticated user does not have the SUPER_ADMIN role.}
       '404': {description: User not found.}
   patch:
     tags: [Users]
@@ -100,6 +103,7 @@ resource:
                 message: {type: string, example: User updated successfully.}
                 data: {$ref: ../components/schemas.yaml#/User}
       '401': {description: Missing, invalid, or inactive-user access token.}
+      '403': {description: Authenticated user does not have the SUPER_ADMIN role.}
       '404': {description: User not found.}
       '409': {description: Username is already taken.}
       '422': {description: Request validation failed.}
@@ -113,5 +117,6 @@ resource:
       '204':
         description: User deleted. No response body is returned.
       '401': {description: Missing, invalid, or inactive-user access token.}
+      '403': {description: Authenticated user does not have the SUPER_ADMIN role.}
       '404': {description: User not found.}
       '500': {description: Unexpected server error.}

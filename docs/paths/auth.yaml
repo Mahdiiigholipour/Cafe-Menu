@@ -5,8 +5,9 @@ login:
     operationId: login
     description: |
       Authenticates an active staff account and returns a JWT access token.
-      Successful requests are excluded from the login rate-limit counter.
-      Failed attempts are limited to 10 per 15-minute window.
+      Successful requests are excluded from rate limiting. Up to 10 failed
+      attempts are allowed per 15-minute window; subsequent attempts receive
+      HTTP 429 until the window expires.
     requestBody:
       required: true
       content:
