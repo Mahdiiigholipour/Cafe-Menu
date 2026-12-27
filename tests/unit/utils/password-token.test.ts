@@ -29,7 +29,10 @@ describe("password utilities", () => {
 describe("JWT utilities", () => {
   it("signs and verifies an access token", () => {
     const token = signAccessToken("user-123", UserRole.ADMIN);
-    expect(verifyAccessToken(token)).toEqual({ sub: "user-123" });
+    expect(verifyAccessToken(token)).toEqual({
+      sub: "user-123",
+      role: UserRole.ADMIN,
+    });
   });
 
   it("rejects malformed or tampered tokens", () => {
