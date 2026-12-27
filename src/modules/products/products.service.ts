@@ -32,7 +32,7 @@ export class ProductsService {
   public async create(data: CreateProductDto) {
     const existsProduct = await this.repository.findByName(
       data.englishName,
-      data.persianName || "",
+      data.persianName || undefined,
     );
     if (existsProduct)
       throw new ConflictError(ProductsMessages.PRODUCT_ALREADY_EXISTS);
