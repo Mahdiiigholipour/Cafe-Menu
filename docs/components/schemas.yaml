@@ -229,6 +229,119 @@ Settings:
     updatedAt:
       type: string
       format: date-time
+
+CafeSettings:
+  type: object
+  required:
+    - id
+    - name
+    - englishName
+    - address
+    - phone
+    - slogan
+    - instagramLink
+    - openingTime
+    - closingTime
+    - logo
+    - createdAt
+    - updatedAt
+  properties:
+    id:
+      type: string
+      format: uuid
+
+    name:
+      type: string
+      minLength: 2
+      maxLength: 100
+
+    englishName:
+      type: string
+      minLength: 2
+      maxLength: 100
+
+    address:
+      type: string
+      maxLength: 500
+
+    phone:
+      type: string
+      maxLength: 20
+
+    slogan:
+      type: string
+      maxLength: 250
+
+    instagramLink:
+      type: string
+      format: uri
+      maxLength: 150
+
+    openingTime:
+      type: string
+      pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+      example: "09:00"
+
+    closingTime:
+      type: string
+      pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+      example: "23:00"
+
+    logo:
+      type: string
+      maxLength: 100
+      description: Relative path under the uploads directory.
+
+    createdAt:
+      type: string
+      format: date-time
+
+    updatedAt:
+      type: string
+      format: date-time
+
+UpdateCafeSettingsRequest:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    name:
+      type: string
+      minLength: 2
+      maxLength: 100
+    englishName:
+      type: string
+      minLength: 2
+      maxLength: 100
+    address:
+      type: string
+      minLength: 1
+      maxLength: 500
+    phone:
+      type: string
+      minLength: 1
+      maxLength: 20
+    slogan:
+      type: string
+      minLength: 1
+      maxLength: 250
+    instagramLink:
+      type: string
+      format: uri
+      maxLength: 150
+    openingTime:
+      type: string
+      pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+      example: "09:00"
+    closingTime:
+      type: string
+      pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+      example: "23:00"
+    logo:
+      type: string
+      minLength: 1
+      maxLength: 100
+
 SuccessResponse:
   type: object
   required: [success]

@@ -67,8 +67,8 @@ paths:
     $ref: ./paths/products.yaml#/resource
   /products/{id}/image:
     $ref: ./paths/products.yaml#/image
-  /settings:
-    $ref: ./paths/settings.yaml#/resource
+  /settings/cafe:
+    $ref: ./paths/settings.yaml#/cafeResource
 components:
   securitySchemes:
     BearerAuth:
@@ -93,8 +93,6 @@ components:
       $ref: ./components/schemas.yaml#/Category
     Product:
       $ref: ./components/schemas.yaml#/Product
-    Settings:
-      $ref: ./components/schemas.yaml#/Settings
     SuccessResponse:
       $ref: ./components/schemas.yaml#/SuccessResponse
     ErrorResponse:

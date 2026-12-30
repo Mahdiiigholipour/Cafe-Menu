@@ -3,9 +3,9 @@ resource:
     tags: [Settings]
     summary: Get cafe settings
     operationId: getSettings
-    security: [{BearerAuth: []}]
+    security: [{ BearerAuth: [] }]
     responses:
-      '200':
+      "200":
         description: Current cafe settings.
         content:
           application/json:
@@ -13,15 +13,15 @@ resource:
               type: object
               required: [success, data]
               properties:
-                success: {type: boolean, enum: [true]}
-                data: {$ref: ../components/schemas.yaml#/Settings}
-      '401': {description: Missing or invalid access token.}
-      '500': {description: Settings record is unavailable.}
+                success: { type: boolean, enum: [true] }
+                data: { $ref: ../components/schemas.yaml#/Settings }
+      "401": { description: Missing or invalid access token. }
+      "500": { description: Settings record is unavailable. }
   patch:
     tags: [Settings]
     summary: Update cafe settings
     operationId: updateSettings
-    security: [{BearerAuth: []}]
+    security: [{ BearerAuth: [] }]
     requestBody:
       required: true
       content:
@@ -31,9 +31,9 @@ resource:
             additionalProperties: false
             minProperties: 1
             properties:
-              cafeName: {type: string, minLength: 2, maxLength: 100}
+              cafeName: { type: string, minLength: 2, maxLength: 100 }
     responses:
-      '200':
+      "200":
         description: Settings updated.
         content:
           application/json:
@@ -41,9 +41,70 @@ resource:
               type: object
               required: [success, message, data]
               properties:
-                success: {type: boolean, enum: [true]}
-                message: {type: string}
-                data: {$ref: ../components/schemas.yaml#/Settings}
-      '401': {description: Missing or invalid access token.}
-      '422': {description: Request validation failed.}
-      '500': {description: Settings record is unavailable.}
+                success: { type: boolean, enum: [true] }
+                message: { type: string }
+                data: { $ref: ../components/schemas.yaml#/Settings }
+      "401": { description: Missing or invalid access token. }
+      "422": { description: Request validation failed. }
+      "500": { description: Settings record is unavailable. }
+
+cafeResource:
+  get:
+    tags: [Settings]
+    summary: Get cafe information
+    description: Public endpoint for retrieving cafe information.
+    operationId: getCafeSettings
+    responses:
+      "200":
+        description: Current cafe information.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, data]
+              properties:
+                success:
+                  type: boolean
+                  enum: [true]
+                data:
+                  $ref: ../components/schemas.yaml#/CafeSettings
+      "500":
+        description: Cafe settings record is unavailable.
+
+  patch:
+    tags: [Settings]
+    summary: Update cafe information
+    description: Update cafe information. Requires an authenticated admin or super admin.
+    operationId: updateCafeSettings
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas.yaml#/UpdateCafeSettingsRequest
+    responses:
+      "200":
+        description: Cafe information updated successfully.
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, message, data]
+              properties:
+                success:
+                  type: boolean
+                  enum: [true]
+                message:
+                  type: string
+                data:
+                  $ref: ../components/schemas.yaml#/CafeSettings
+      "400":
+        description: Invalid request body or opening and closing times are equal.
+      "401":
+        description: Missing or invalid access token.
+      "403":
+        description: Insufficient permissions.
+      "500":
+        description: Cafe settings record is unavailable.
