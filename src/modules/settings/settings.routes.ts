@@ -1,19 +1,12 @@
 import { Router } from "express";
-import { settingsService } from ".";
-import { validate } from "../../common/middlewares/validate.middleware";
-import { authenticate } from "../auth";
-import { SettingsController } from "./settings.controller";
-import { UpdateSettingsSchema } from "./settings.schema";
-
-const settingsController = new SettingsController(settingsService);
+import CafeSettingsRouter from "./cafe/cafe-settings.routes";
+import { publicGalleryRouter } from "./gallery/gallery.routes";
+import UiSettingsRouter from "./ui/ui-settings.routes";
 const router = Router();
 
-router.use(authenticate);
-router
-  .route("/")
-  .get(settingsController.getSettings)
-  .patch(
-    validate({ body: UpdateSettingsSchema }),
-    settingsController.updateSettings,
-  );
+// Public cafe settings routes
+router.use("/cafe", CafeSettingsRouter);
+router.use("/ui", UiSettingsRouter);
+router.use("/gallery", publicGalleryRouter);
+
 export default router;

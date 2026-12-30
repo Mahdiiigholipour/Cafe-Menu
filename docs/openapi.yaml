@@ -67,8 +67,20 @@ paths:
     $ref: ./paths/products.yaml#/resource
   /products/{id}/image:
     $ref: ./paths/products.yaml#/image
-  /settings:
-    $ref: ./paths/settings.yaml#/resource
+  /settings/cafe:
+    $ref: ./paths/settings.yaml#/cafeResource
+  /settings/ui:
+    $ref: ./paths/settings.yaml#/uiResource
+  /settings/gallery:
+    $ref: ./paths/settings.yaml#/publicGallery
+  /admin/settings/gallery:
+    $ref: ./paths/settings.yaml#/adminGalleryCollection
+  /admin/settings/gallery/{id}:
+    $ref: ./paths/settings.yaml#/adminGalleryResource
+  /admin/settings/gallery/{id}/image:
+    $ref: ./paths/settings.yaml#/adminGalleryImage
+  /admin/settings/gallery/reorder:
+    $ref: ./paths/settings.yaml#/adminGalleryReorder
 components:
   securitySchemes:
     BearerAuth:
@@ -93,8 +105,6 @@ components:
       $ref: ./components/schemas.yaml#/Category
     Product:
       $ref: ./components/schemas.yaml#/Product
-    Settings:
-      $ref: ./components/schemas.yaml#/Settings
     SuccessResponse:
       $ref: ./components/schemas.yaml#/SuccessResponse
     ErrorResponse:
@@ -103,3 +113,11 @@ components:
       $ref: ./components/schemas.yaml#/ValidationErrorResponse
     ValidationIssue:
       $ref: ./components/schemas.yaml#/ValidationIssue
+    GalleryImage:
+      $ref: ./components/schemas.yaml#/GalleryImage
+    CreateGalleryImageRequest:
+      $ref: ./components/schemas.yaml#/CreateGalleryImageRequest
+    UpdateGalleryImageRequest:
+      $ref: ./components/schemas.yaml#/UpdateGalleryImageRequest
+    ReorderGalleryImagesRequest:
+      $ref: ./components/schemas.yaml#/ReorderGalleryImagesRequest

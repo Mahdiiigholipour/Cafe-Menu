@@ -1,17 +1,19 @@
 import { AppDataSource } from "../data-source";
 import { seedAdmin } from "./admin.seed";
+import { seedCafeSettings } from "./cafe-settings.seed";
 import { seedCategories } from "./categories.seed";
 import { seedProducts } from "./products.seed";
-import { seedSetting } from "./setting.seed";
+import { seedUiSettings } from "./ui-settings.seet";
 
 async function seed() {
   try {
     await AppDataSource.initialize();
     await AppDataSource.transaction(async (manager) => {
       await seedAdmin(manager);
-      await seedSetting(manager);
       await seedCategories(manager);
       await seedProducts(manager);
+      await seedCafeSettings(manager);
+      await seedUiSettings(manager);
       console.log("Database seed completed.");
     });
   } catch (err) {
