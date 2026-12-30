@@ -8,7 +8,7 @@ const settingsData: Partial<UiSettingsEntity> = {
   galleryEnabled: true,
 };
 
-export async function seedCafeSettings(manager: EntityManager) {
+export async function seedUiSettings(manager: EntityManager) {
   const repository = manager.getRepository(UiSettingsEntity);
 
   const exists = await repository.find({});

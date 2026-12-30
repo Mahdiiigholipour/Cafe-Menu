@@ -3,6 +3,7 @@ import { seedAdmin } from "./admin.seed";
 import { seedCafeSettings } from "./cafe-settings.seed";
 import { seedCategories } from "./categories.seed";
 import { seedProducts } from "./products.seed";
+import { seedUiSettings } from "./ui-settings.seet";
 
 async function seed() {
   try {
@@ -12,6 +13,7 @@ async function seed() {
       await seedCategories(manager);
       await seedProducts(manager);
       await seedCafeSettings(manager);
+      await seedUiSettings(manager);
       console.log("Database seed completed.");
     });
   } catch (err) {
