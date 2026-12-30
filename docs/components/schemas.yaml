@@ -342,6 +342,125 @@ UpdateCafeSettingsRequest:
       minLength: 1
       maxLength: 100
 
+UiSettings:
+  type: object
+  required:
+    - id
+    - galleryEnabled
+    - aboutEnabled
+    - reservationEnabled
+    - faqEnabled
+    - createdAt
+    - updatedAt
+  properties:
+    id:
+      type: string
+      format: uuid
+    galleryEnabled:
+      type: boolean
+      description: Determines whether the gallery section is visible.
+    aboutEnabled:
+      type: boolean
+      description: Determines whether the about section is visible.
+    reservationEnabled:
+      type: boolean
+      description: Determines whether the reservation section is visible.
+    faqEnabled:
+      type: boolean
+      description: Determines whether the FAQ section is visible.
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+
+UpdateUiSettingsRequest:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    galleryEnabled:
+      type: boolean
+    aboutEnabled:
+      type: boolean
+    reservationEnabled:
+      type: boolean
+    faqEnabled:
+      type: boolean
+
+GalleryImage:
+  type: object
+  required:
+    - id
+    - image
+    - alt
+    - sortOrder
+    - isActive
+    - createdAt
+    - updatedAt
+  properties:
+    id:
+      type: string
+      format: uuid
+    image:
+      type: string
+      maxLength: 150
+      description: Relative path under the uploads directory.
+      example: settings/9c62a4d0.webp
+    alt:
+      type: string
+      nullable: true
+      maxLength: 100
+    sortOrder:
+      type: integer
+      minimum: 0
+    isActive:
+      type: boolean
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+
+CreateGalleryImageRequest:
+  type: object
+  required: [image]
+  properties:
+    image:
+      type: string
+      format: binary
+    alt:
+      type: string
+      maxLength: 100
+
+UpdateGalleryImageRequest:
+  type: object
+  additionalProperties: false
+  minProperties: 1
+  properties:
+    alt:
+      type: string
+      nullable: true
+      maxLength: 100
+    isActive:
+      type: boolean
+
+ReorderGalleryImagesRequest:
+  type: object
+  additionalProperties: false
+  required: [imageIds]
+  properties:
+    imageIds:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        format: uuid
+      description: All gallery image IDs in their desired order.
+
 SuccessResponse:
   type: object
   required: [success]
